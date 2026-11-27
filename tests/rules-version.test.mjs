@@ -7,7 +7,8 @@ const read = p => readFileSync(new URL(p, skill), 'utf8');
 
 function skillVersion() {
   const m = read('SKILL.md').match(/Current rules version: \*\*(\d+)\*\*/);
-  return m ? Number(m[1]) : 1; // the sentence is added in Task 3; until then v1 is implied
+  if (!m) throw new Error('SKILL.md must state "Current rules version: **N**"');
+  return Number(m[1]);
 }
 
 test('every template carries the current rules marker with its language tag', () => {

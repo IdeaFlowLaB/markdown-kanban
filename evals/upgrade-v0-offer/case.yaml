@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: upgrade-v0-offer
+tags: [upgrade]
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    Add a ticket: users can export a single note as PDF.
+context:
+  scaffold_script: setup.sh
