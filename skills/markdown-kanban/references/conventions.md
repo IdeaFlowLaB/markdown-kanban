@@ -117,7 +117,7 @@ Newest entry at the top, directly under the file's header. One entry per finishe
 - **Verification**: how it was proven to work (tests, manual checks, numbers).
 ```
 
-Fields with nothing to say may be omitted, but **Shape** and **Verification** are always present. `done.md` is the project's auditable decision history — write it so someone reading it in a year understands what shipped and why, in short bullets rather than narrative. Because it only grows, agents read its header and newest entries and search the rest by ticket ID; never re-summarize or rewrite old entries.
+Fields with nothing to say may be omitted, but **Shape** and **Verification** are always present (except in ✖ cancelled entries, below). `done.md` is the project's auditable decision history — write it so someone reading it in a year understands what shipped and why, in short bullets rather than narrative. Because it only grows, agents read its header and newest entries and search the rest by ticket ID; never re-summarize or rewrite old entries.
 
 **Token efficiency applies to reading history, not to recording it.** For a significant change, the entry still keeps: the important modules touched, why this design, the options rejected and why, data/API changes, what was tested, and known limitations.
 
