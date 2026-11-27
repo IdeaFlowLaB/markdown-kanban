@@ -56,7 +56,7 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 
 🌩️ storm ticket (a structural problem built up across tickets, or a request whose right approach was unclear): before planning, read `references/conventions.md` and do the full re-review.
 
-**Finish a ticket**: cut the entry out of `doing.md` (and out of `backlog.md` if a copy is there) and write a `done.md` entry at the **top**, under the header:
+**Finish a ticket**: no evidence for an item but the user says it is done → finish, and mark that item "confirmed by user, not verified" in **Verification** and in your reply. First check every **Acceptance** item and the **Common acceptance** in `doing.md` Settings against the evidence (what the user reported, test output, your own checks). Evidence contradicts an item → not finished: say which, and either keep working or record a user-agreed 📌 rescope. Only a person can check it → ask. Then cut the entry out of `doing.md` (and out of `backlog.md` if a copy is there) and write a `done.md` entry at the **top**, under the header:
 
 ```markdown
 ## YYYY-MM-DD — [APP-12] Title
@@ -64,7 +64,7 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 - **Verification**: how it was proven to work.
 ```
 
-Add **Why / Decisions / Log** when there is something to say. If `doing.md` is now empty, write `(no ticket in progress)` (or the board language's equivalent, e.g. `（目前無進行中票）`). When the last sub-ticket of a parent is done, the parent's **Integration** check must still pass: run it (or ask the user to) and move the parent to `done.md` only then, with the result in its **Verification**. Passing sub-tickets alone do not close the parent.
+**Verification** covers each Acceptance item. Add **Why / Decisions / Log** when there is something to say. If `doing.md` is now empty, write `(no ticket in progress)` (or the board language's equivalent, e.g. `（目前無進行中票）`). When the last sub-ticket of a parent is done, the parent's **Integration** check must still pass: run it (or ask the user to) and move the parent to `done.md` only then, with the result in its **Verification**. Passing sub-tickets alone do not close the parent.
 
 **Blocked, rescoped, or storm ticket; phases**: see `references/conventions.md`.
 
@@ -97,6 +97,7 @@ Add **Why / Decisions / Log** when there is something to say. If `doing.md` is n
 | One huge ticket for a multi-part feature | Parent + shippable sub-tickets `[ID]a`, `[ID]b` |
 | Splitting a request whose approach is still unknown | One 🌩️ ticket with open questions; ask first |
 | Closing a parent because every sub-ticket passed | Run the parent's **Integration** check first |
+| Closing a ticket on "it's done" with Acceptance items unchecked | Check each; contradicted → not done; unverified → say so |
 | Reading all of `done.md` to add one entry | Header + newest entries; Grep for the rest |
 | Deleting or skipping a file's rules header | Keep it; read it first |
 | Hand-editing a board's 📘 Rules, or migrating a v0 board without asking | Upgrade per `references/upgrades.md` |

@@ -19,7 +19,7 @@
 > 4. **Approve** — if the setting above covers this ticket, wait for the owner's OK before writing code.
 > 5. **Build.**
 >
-> **Finish**: cut the whole entry to the top of `done.md` (read only its header and newest entries; don't read the whole history). When nothing is in progress, write the placeholder. Last sub-ticket of a parent done → run the parent's **Integration** check before closing the parent.
+> **Finish**: check every Acceptance item and the Common acceptance above. Contradicted by the evidence → not finished; no evidence but the owner says done → mark it "confirmed by owner, not verified". Then cut the whole entry to the top of `done.md` (read only its header and newest entries; don't read the whole history). When nothing is in progress, write the placeholder. Last sub-ticket of a parent done → run the parent's **Integration** check before closing the parent.
 > **Blocked**: keep the ticket here, append `— ⛔ blocked YYYY-MM-DD: waiting on <who/what>` to its title, and say what would unblock it.
 <!-- /markdown-kanban rules -->
 
