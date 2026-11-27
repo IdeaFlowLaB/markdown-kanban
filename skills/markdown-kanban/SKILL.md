@@ -66,7 +66,7 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 
 **Verification** covers each Acceptance item. Add **Why / Decisions / Log** when there is something to say. If `doing.md` is now empty, write `(no ticket in progress)` (or the board language's equivalent, e.g. `（目前無進行中票）`). When the last sub-ticket of a parent is done, the parent's **Integration** check must still pass: run it (or ask the user to) and move the parent to `done.md` only then, with the result in its **Verification**. Passing sub-tickets alone do not close the parent.
 
-**Blocked, rescoped, or storm ticket; phases**: see `references/conventions.md`.
+**Cancelled** (user drops it): cut it and write `## YYYY-MM-DD — [ID] ✖ Title (cancelled)` at the top of `done.md` with **Why** and **Decided by**. **Reopened / regression**: never edit the old entry; open a new ticket that names it. **Blocked, rescoped, or storm ticket; phases**: see `references/conventions.md`.
 
 ## Hygiene check (after every board edit)
 

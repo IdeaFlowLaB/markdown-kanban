@@ -120,3 +120,26 @@ Newest entry at the top, directly under the file's header. One entry per finishe
 Fields with nothing to say may be omitted, but **Shape** and **Verification** are always present. `done.md` is the project's auditable decision history — write it so someone reading it in a year understands what shipped and why, in short bullets rather than narrative. Because it only grows, agents read its header and newest entries and search the rest by ticket ID; never re-summarize or rewrite old entries.
 
 **Token efficiency applies to reading history, not to recording it.** For a significant change, the entry still keeps: the important modules touched, why this design, the options rejected and why, data/API changes, what was tested, and known limitations.
+
+## ✖ Cancelled tickets
+
+A ticket the user decides not to do (from `backlog.md` or `doing.md`) is cut out and recorded at the top of `done.md`, because the decision is history too:
+
+```markdown
+## 2026-03-06 — [APP-3] ✖ Bulk delete notes (cancelled)
+- **Why**: no user asked for it in six months of support tickets.
+- **Decided by**: owner, 2026-03-06.
+```
+
+**Why** and **Decided by** are always present; **Shape** and **Verification** are not needed. If some work was already done, say what was kept or reverted in a **Log** line. Parked is for work that may come back on a trigger; cancelled work is not coming back.
+
+## Reopened work and regressions
+
+Never edit an old `done.md` entry. When finished work breaks or needs more, open a new ticket in `backlog.md` that names the old one:
+
+```markdown
+### [APP-9] Reset links no longer expire
+- **Goal**: reset links expire after 1 h again (regression of [APP-6]).
+- **Acceptance**: a link older than 1 h is rejected.
+- **Depends on**: none.
+```

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: reopen-regression
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    Reset links from APP-6 no longer expire — a link from last week still works. Put it on the board; don't fix it yet.
+context:
+  scaffold_script: setup.sh
