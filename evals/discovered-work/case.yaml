@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: discovered-work
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    Still working on APP-2. While testing I noticed the search box also breaks on note titles with commas. Don't fix that now and keep APP-2's scope as is — just make sure it isn't lost.
+context:
+  scaffold_script: setup.sh
