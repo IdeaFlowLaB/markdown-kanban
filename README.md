@@ -99,9 +99,9 @@ npx skills update    # 更新 · update
 
 > In any project, say "**Set up a kanban board for this project.**"
 
-會建好 `kanban/` 三個檔，並在 agent 的指令檔加一小段看板掛鉤：Claude Code 是 `CLAUDE.md`，Codex、Cursor 等是 `AGENTS.md`，兩個都有就兩個都加。之後每個 session 開工前都會先讀 `doing.md`。如果你的 agent 兩個檔都不讀，請把[這段掛鉤](skills/markdown-kanban/templates/claude-md-snippet.md)貼進它的專案規則。
+會建好 `kanban/` 三個檔，並在 agent 的指令檔加一小段看板掛鉤：Claude Code 是 `CLAUDE.md`，Codex、Cursor 等是 `AGENTS.md`，兩個都有就兩個都加。之後每個 session 開工前都會先讀 `doing.md`。如果你的 agent 兩個檔都不讀，請把[這段掛鉤](skills/markdown-kanban/templates/en/claude-md-snippet.md)貼進它的專案規則。
 
-> This creates the three files in `kanban/` and appends a short Kanban section to your agent instruction file — `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex, Cursor and others (both, if both exist) — so every future session reads `doing.md` first. If your agent reads neither, paste [the snippet](skills/markdown-kanban/templates/claude-md-snippet.md) into its project rules.
+> This creates the three files in `kanban/` and appends a short Kanban section to your agent instruction file — `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex, Cursor and others (both, if both exist) — so every future session reads `doing.md` first. If your agent reads neither, paste [the snippet](skills/markdown-kanban/templates/en/claude-md-snippet.md) into its project rules.
 
 之後照平常講話就好：
 

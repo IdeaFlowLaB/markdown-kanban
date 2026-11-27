@@ -12,7 +12,8 @@ function skillVersion() {
 
 test('every template carries the current rules marker with its language tag', () => {
   const v = skillVersion();
-  for (const lang of readdirSync(new URL('templates/', skill))) {
+  const langs = readdirSync(new URL('templates/', skill), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+  for (const lang of langs) {
     for (const f of ['backlog.md', 'doing.md', 'done.md', 'claude-md-snippet.md']) {
       const text = read(`templates/${lang}/${f}`);
       assert.match(text, new RegExp(`<!-- markdown-kanban rules: ${v} ${lang} -->`), `${lang}/${f}`);
