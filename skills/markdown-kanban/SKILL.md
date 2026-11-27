@@ -24,7 +24,7 @@ The board is three Markdown files in the repo, committed together with the work 
 - **Depends on**: ticket IDs, decisions, or "none".
 ```
 
-Optional: **Red lines** (what must not happen), **Size** (S/M/L). Reuse the project's ID prefix and take the next free number across all three files. Write in the board's existing language (field names included); for a new board, use the user's language.
+Optional: **Red lines** (what must not happen), **Size** (S/M/L). While in `doing.md` a ticket also carries **Owner** (who is working on it — see Start step 1), **Touches** (files/areas it will change), **Approved** (who approved the plan, when) and **Progress** (done so far / next step — overwrite it, don't append; the story goes to `done.md` **Log**). Reuse the project's ID prefix and take the next free number across all three files. Write in the board's existing language (field names included); for a new board, use the user's language.
 
 **Each file starts with a header. Read it before editing the file and never delete it.** `doing.md` opens with ⚙️ **Settings** (approval policy, common acceptance, project rules): they are the user's and override this skill, project rules included. Every file has 📘 **Rules** between `<!-- markdown-kanban rules: N lang -->` and `<!-- /markdown-kanban rules -->`: a copy of this skill's procedure. If the board's copy is older than this skill, follow this skill. Current rules version: **1**. Marker missing, lower or higher → read `references/upgrades.md`; do the user's task first and never block it on the upgrade.
 
@@ -49,8 +49,8 @@ Don't rewrite, re-summarize or reorder existing entries, and don't copy history 
 1. **Move**: cut the ticket from `backlog.md` into "In progress", replacing the placeholder.
 2. **Verify**: compare the current code/data with the ticket. Mismatch → stop and report.
 3. **Plan**.
-4. **Approve**: read the **Approval before coding** line in `doing.md` (default `medium, large, storm`). If it covers this ticket, reply with what you verified, the plan, and an explicit question asking the user to approve it — then **stop**; write no code until they do.
-5. **Build.**
+4. **Approve**: read the **Approval before coding** setting in `doing.md` (default `medium, large, storm`). If it covers this ticket, reply with what you verified, the plan, and an explicit question asking the user to approve it — then **stop**; write no code until they do. When they approve, record it in **Approved**.
+5. **Build.** Update **Progress** at each milestone and before you stop or the user switches topic. Asked to continue a ticket already in `doing.md`: take over its **Owner**, follow **Progress**, and don't re-ask for an approval it records.
 
 Sizing: **small** = one obvious change, a few lines, no design choice, no data/API/schema change. Anything else is **medium** or **large**. A **Size** field on the ticket wins. When unsure, treat it as medium.
 

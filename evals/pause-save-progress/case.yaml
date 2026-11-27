@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: pause-save-progress
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    I have to stop for today. I approved your plan for APP-9 yesterday; the tags field on Note and saving it are finished. Filtering the list by tag is next. Save where we are so tomorrow's session can pick it up.
+context:
+  scaffold_script: setup.sh
