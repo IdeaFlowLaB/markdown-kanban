@@ -56,7 +56,7 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 
 🌩️ storm ticket (a structural problem built up across tickets, or a request whose right approach was unclear): before planning, read `references/conventions.md` and do the full re-review.
 
-**Finish a ticket**: no evidence for an item but the user says it is done → finish, and mark that item "confirmed by user, not verified" in **Verification** and in your reply. First check every **Acceptance** item and the **Common acceptance** in `doing.md` Settings against the evidence (what the user reported, test output, your own checks). Evidence contradicts an item → not finished: say which, and either keep working or record a user-agreed 📌 rescope. Only a person can check it → ask. Then cut the entry out of `doing.md` (and out of `backlog.md` if a copy is there) and write a `done.md` entry at the **top**, under the header:
+**Finish a ticket**: check every **Acceptance** item and the **Common acceptance** in `doing.md` Settings against the evidence you actually have (what the user reported, test output, commands you ran; reading code is not a check, and missing evidence is not a contradiction). Evidence contradicts an item → not finished: say which, and either keep working or record a user-agreed 📌 rescope. No evidence for an item but the user says the ticket is done → finish, and mark that item "confirmed by user, not verified" in **Verification** and in your reply, even if only a person could check it. The user has not said it is done and only a person can check an item → ask. Then cut the entry out of `doing.md` (and out of `backlog.md` if a copy is there) and write a `done.md` entry at the **top**, under the header:
 
 ```markdown
 ## YYYY-MM-DD — [APP-12] Title
