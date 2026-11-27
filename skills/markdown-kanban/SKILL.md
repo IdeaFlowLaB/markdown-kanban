@@ -26,7 +26,7 @@ The board is three Markdown files in the repo, committed together with the work 
 
 Optional: **Red lines** (what must not happen), **Size** (S/M/L). Reuse the project's ID prefix and take the next free number across all three files. Write in the board's existing language (field names included); for a new board, use the user's language.
 
-**Each file starts with a `>` rules header. Read it before editing the file, follow it, and never delete it.** The board's own rules (approval policy, common acceptance, phases) override the defaults below.
+**Each file starts with a header. Read it before editing the file and never delete it.** `doing.md` opens with ⚙️ **Settings** (approval policy, common acceptance, project rules): they are the user's and override the defaults below. Every file has 📘 **Rules** between `<!-- markdown-kanban rules: N lang -->` and `<!-- /markdown-kanban rules -->`: they are maintained by this skill, and for procedure this skill wins.
 
 ## Reading the board (save context)
 
@@ -36,7 +36,7 @@ Don't rewrite, re-summarize or reorder existing entries, and don't copy history 
 
 ## Workflows
 
-**Set up** (no `kanban/` yet): copy `templates/backlog.md`, `doing.md`, `done.md` from this skill into `kanban/` with their headers intact, translating all template text if the user writes in another language. Fill in phase names if the user has described the plan; otherwise leave the placeholders (do not block setup on it). Append `templates/claude-md-snippet.md` to the project's agent instruction files so every future session reads the board: `CLAUDE.md` (Claude Code) and `AGENTS.md` (Codex, Cursor and most other agents). Add it to each of these that exists, and create the one for the agent you are running in if it is missing. Never overwrite existing content; skip a file that already has a Kanban section.
+**Set up** (no `kanban/` yet): copy `backlog.md`, `doing.md`, `done.md` from this skill's `templates/en/` into `kanban/` with their headers intact (for another language, translate all template text and set the marker's language tag, e.g. `rules: 1 fr`). Fill in phase names if the user has described the plan; otherwise leave the placeholders (do not block setup on it). Append `templates/en/claude-md-snippet.md` (markers included) to the project's agent instruction files so every future session reads the board: `CLAUDE.md` (Claude Code) and `AGENTS.md` (Codex, Cursor and most other agents). Add it to each of these that exists, and create the one for the agent you are running in if it is missing. Never overwrite existing content; skip a file that already has a Kanban section.
 
 **New request**: add a ticket to `backlog.md` under the phase it belongs to (ask if none fits). Do not start implementing unless asked.
 
