@@ -1,6 +1,6 @@
 # Advanced conventions
 
-Read this when a ticket is a 🌩️ storm ticket, gets blocked, changes scope, is split, or is being written up in `done.md`, or when organizing the backlog into phases.
+Read this when a ticket is a 🌩️ storm ticket, gets blocked, changes scope, is split, cancelled or reopened, or is being written up in `done.md`; when organizing the backlog into phases; or when asked "what next?" or for the board's status.
 
 ## Phases (backlog layout)
 

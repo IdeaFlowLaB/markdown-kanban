@@ -120,8 +120,8 @@ npx skills update    # 更新 · update
 | 「開一張票：PDF 匯出。」<br><sub>"Add a ticket for PDF export."</sub> | 在 `backlog.md` 對應的階段底下開票<br><sub>a ticket in `backlog.md`, under its phase</sub> |
 | 「我們要做筆記分享：分享連結、權限、撤銷畫面。」<br><sub>"We need note sharing with links, permissions and a revoke screen."</sub> | 一張母票拆成可以各自實作、驗證的子票 `[APP-7a]`、`[APP-7b]`……，母票另寫一條**整合**檢查<br><sub>a parent split into sub-tickets that can each be built and verified, plus an **Integration** check</sub> |
 | 「筆記要能離線編輯，但我還不知道衝突要怎麼處理。」<br><sub>"Notes should work offline, but I don't know how conflicts should work."</sub> | 先開一張 🌩️ 風暴單列出待決問題，跟你談定之後才拆票<br><sub>one 🌩️ storm ticket with open questions, settled with you before any split</sub> |
-| 「開始做 APP-7a。」<br><sub>"Start APP-7a."</sub> | 開工：剪到 `doing.md`，走開工儀式：查證 → 計畫 →（核准）→ 實作<br><sub>started: cut into `doing.md`, then verify → plan → (approval) → build</sub> |
-| 「APP-7a 做完了，測試全過。」<br><sub>"APP-7a is done, tests pass."</sub> | 逐條對照驗收，剪到 `done.md` 最上方，寫明做了什麼、怎麼驗證；沒證據的項目標明「使用者確認、未驗證」<br><sub>checks each acceptance item, cuts it into `done.md` (newest first) with what shipped and how it was verified; items with no evidence are marked "confirmed by user, not verified"</sub> |
+| 「開始做 APP-7a。」<br><sub>"Start APP-7a."</sub> | 開工：剪到 `doing.md`，走開工儀式：查核 → 計畫 →（核准）→ 實作<br><sub>started: cut into `doing.md`, then verify → plan → (approval) → build</sub> |
+| 「APP-7a 做完了，測試全過。」<br><sub>"APP-7a is done, tests pass."</sub> | 逐條對照驗收，剪到 `done.md` 最上方，寫明做了什麼、怎麼驗證；沒證據的項目標明「擁有者確認、未另外驗證」<br><sub>checks each acceptance item, cuts it into `done.md` (newest first) with what shipped and how it was verified; items with no evidence are marked "confirmed by owner, not verified"</sub> |
 | 「下一張做什麼？」<br><sub>"What should I work on next?"</sub> | 依階段順序和依賴推薦 1–3 張可以開工的票並說明理由，不改看板<br><sub>recommends 1–3 ready tickets by phase order and dependencies, with reasons; changes nothing</sub> |
 | 「看板狀態？」<br><sub>"Board status?"</sub> | 摘要進行中的票（負責、進度、卡住的）、接下來要做的和最近完成的，不改看板<br><sub>summarizes what is in progress (owner, progress, blocked), what is next and what was finished recently; changes nothing</sub> |
 | 「APP-3 不做了。」<br><sub>"Drop APP-3."</sub> | 剪到 `done.md` 最上方標成 ✖，寫明原因和誰決定的<br><sub>cut into `done.md` marked ✖, with why and who decided</sub> |
@@ -140,13 +140,13 @@ npx skills update    # 更新 · update
 
 ### `backlog.md`
 
-依**階段**分區（最上面有一張階段出口條件表），之後是「等外部」、「下一波」（已表態要做、還沒拆票）、「後備」（附上重新排程的觸發條件）。
+依**階段**分區（最上面有一張階段完成條件表），之後是「等待他人」、「下一波」（已同意要做、還沒拆票）、「暫緩」（寫明什麼情況會讓它回來）。
 
 > Grouped into **phases** (with a table of exit conditions), then *Waiting on others*, *Next wave* (agreed, not yet split) and *Parked* (with the trigger that would bring it back).
 
 ### `doing.md`
 
-每張票都走**開工儀式**：移入（repo 有遠端就先 pull）→ 查證程式碼跟票文還對得上 → 寫計畫 → 核准 → 實作。進行中的票記下**負責**、**影響範圍**、**核准**和**進度**，換一個 session 也能接著做，不用再問一次已經核准的計畫。⚙️ 設定區有兩項由你填：哪些票在實作前要你核准（一行可以直接改的設定），以及**共同驗收**（每張票結票前都要過的條件）：
+每張票都走**開工儀式**：移入（repo 有遠端就先 pull）→ 查核程式碼跟票文還對得上 → 寫計畫 → 核准 → 實作。進行中的票記下**負責**、**影響範圍**、**核准**和**進度**，換一個 session 也能接著做，不用再問一次已經核准的計畫。⚙️ 設定區有兩項由你填：哪些票在實作前要你核准（一行可以直接改的設定），以及**共同驗收**（每張票結票前都要過的條件）：
 
 > Every ticket goes through the **start ritual**: move (pull first if the repo has a remote) → verify the code still matches the ticket → plan → approval → build. An in-progress ticket records its **Owner**, **Touches**, **Approved** and **Progress**, so another session can pick it up without asking again for a plan you already approved. Two things in ⚙️ Settings are yours: which tickets need your approval before coding (one line you can edit), and the **common acceptance** criteria every ticket must meet before it is finished:
 
@@ -164,7 +164,7 @@ npx skills update    # 更新 · update
 
 ### `done.md`
 
-新的放最上面，一張票一條：**形狀／為何／裁決／執行紀錄／驗證**。歷史全部保留，但 agent 只讀檔頭和最新幾筆，其餘用票號搜尋，歷史再長也不會吃光 context。
+新的放最上面，一張票一條：**成果／原因／決定／過程／驗證**。歷史全部保留，但 agent 只讀開頭和最新幾筆，其餘用票號搜尋，歷史再長也不會吃光 context。
 
 > Newest first, one entry per ticket: **Shape / Why / Decisions / Log / Verification**. It keeps everything, but agents read only its header and newest entries and search the rest by ticket ID, so a long history does not eat the context window.
 
@@ -173,10 +173,10 @@ npx skills update    # 更新 · update
 - **每張票只存在一個檔裡，而且是完整的一整條。** 移動就是整條剪走，不複製、不劃刪除線。
 - `doing.md` 只放真正在做的票；沒有就寫「（目前無進行中票）」。
 - `backlog.md` 只放還沒開工的票。
-- `done.md` 是決策史：**形狀／為何／裁決／執行紀錄／驗證**，新的放最上面。
+- `done.md` 是決策史：**成果／原因／決定／過程／驗證**，新的放最上面。
 - 母票要等**整合**檢查通過才結案，不是子票全過就算完成。
 - `done.md` 預設不整份讀，舊紀錄不改寫、不重新摘要。省 context 只省在讀取，記錄時不省。
-- 結票前逐條對照驗收：證據和某條矛盾就不算完成；沒有證據但你說完成，照結並標明「使用者確認、未驗證」。
+- 結票前逐條對照驗收：證據和某條矛盾就不算完成；沒有證據但你說完成，照結並標明「擁有者確認、未另外驗證」。
 - 不做的票標 ✖ 記進 `done.md`；舊功能壞了不改舊紀錄，另開新票。做到一半發現的新問題也另開一張票，不擴大目前的票。
 - commit 訊息帶票號（例如 `[APP-12]`）。
 - 每次改完看板跑一次 lint（重複票號、刪除線、指標行、版本標記、懸空依賴）；裝成 Claude Code plugin 時會自動跑。
@@ -188,7 +188,7 @@ npx skills update    # 更新 · update
 > - `done.md` is the decision history: **Shape / Why / Decisions / Log / Verification**, newest on top.
 > - A parent ticket closes only when its **Integration** check passes, not just because every sub-ticket did.
 > - `done.md` is never read whole by default, and old entries are never rewritten or re-summarized. Saving context applies to reading, never to what gets recorded.
-> - A ticket is finished only after each acceptance item is checked: evidence against an item means not finished; no evidence but you say it is done → finished, marked "confirmed by user, not verified".
+> - A ticket is finished only after each acceptance item is checked: evidence against an item means not finished; no evidence but you say it is done → finished, marked "confirmed by owner, not verified".
 > - Dropped tickets go into `done.md` marked ✖; when old work breaks, a new ticket names it and the old entry stays as it is. New work found while doing a ticket gets its own ticket instead of widening the current one.
 > - Commit messages carry the ticket ID (e.g. `[APP-12]`).
 > - After every board edit, a lint script checks for duplicate IDs, strikethrough, pointer lines, version markers and dangling dependencies; as a Claude Code plugin it runs automatically.
@@ -205,11 +205,11 @@ npx skills update    # 更新 · update
 寫票當下還不知道正解的工作：跨越多張票累積出來的結構性問題，或需求、做法還沒定案的大需求。一般票是「照票文做」，風暴單是「照票文想」：
 
 1. **記下**：開一張票列出待決問題，狀態 `discovery`（探索中）。
-2. **談定**：逐題跟負責人談，答案記成 📌 註記；全部答完改成 `ready`（可拆票）。
-3. **重審**：現況有沒有漂移、根因判斷是否仍成立（新需求則改問背後真正的需求與前提假設）、有沒有更好的解法、有沒有新的地雷。
+2. **談定**：逐題跟擁有者談，答案記成 📌 註記；全部答完改成 `ready`（可拆票）。
+3. **重審**：現況有沒有偏移、根因判斷是否仍成立（新需求則改問背後真正的需求與前提假設）、有沒有更好的解法、有沒有新的地雷。
 4. **拆票**：拆成一般票，母票寫上整合檢查。
 
-這些都在 `backlog.md` 進行。你說「開始做」才算開工，這時才移進 `doing.md`。如果還在 `discovery` 你就說開始，agent 會先問完待決問題，不會自己替你選答案；你要它照預設做，它會把每個預設記成你同意的假設。拆出來的子票可以同時進行，只有 **Depends on** 寫到的票要等。
+這些都在 `backlog.md` 進行。你說「開始做」才算開工，這時才移進 `doing.md`。如果還在 `discovery` 你就說開始，agent 會先問完待決問題，不會自己替你選答案；你要它照預設做，它會把每個預設記成你同意的假設。拆出來的子票可以同時進行，只有 **依賴** 寫到的票要等。
 
 > Work whose right answer is not known when it is written: a structural problem that built up across many tickets, or a large request whose requirements or approach are not settled. A normal ticket is executed as written; a storm ticket is *thought through* as written:
 >
@@ -220,13 +220,13 @@ npx skills update    # 更新 · update
 >
 > All of this happens in `backlog.md`. It moves into `doing.md` only when you start it. If you say start while it is still `discovery`, the agent first asks the open questions instead of answering them itself; if you tell it to use its defaults, each one is recorded as an assumption you accepted. Its sub-tickets can be in progress at the same time; only what is named in **Depends on** makes one wait.
 
-### ⛔ 停工 · Blocked
+### ⛔ 卡住 · Blocked
 
 票留在 `doing.md`，寫明在等誰、等什麼決定。
 
 > Stays in `doing.md`, says who or what it waits on.
 
-### 📌 加註 · Annotations
+### 📌 註記 · Annotations
 
 拆票、升格、改範圍時加上日期註記，不改寫原文。
 
@@ -248,7 +248,7 @@ skill 附一套 [`claude plugin eval`](evals/) 測試，每個情境都分「有
 
 > The skill ships with a [`claude plugin eval`](evals/) suite that runs each scenario with and without the skill. Scores span several runs; the no-skill baseline varies run to run.
 
-v0.5.0 全案回歸：**38 案、每案跑 2 次**，「有 skill」全部 1.00。「沒 skill」欄是同一批執行的對照組分數（每案 2 次的平均），部分案本來就會做對，所以不到 1.00 的差距才是 skill 的貢獻。
+v0.5.0 全案回歸：**38 案、每案跑 2 次**，「有 skill」全部 1.00。「沒 skill」欄是同一批執行的對照組分數（每案 2 次的平均），部分案本來就會做對，所以不到 1.00 的差距才是 skill 的貢獻。`start-storm-ticket` 第一次跑有一次評審分歧失敗，重跑 2/2 通過。
 
 > v0.5.0 full regression: **38 cases, 2 runs each**; every case scores 1.00 with the skill. The "Without" column is the no-skill baseline from the same runs (mean of 2); some cases are handled correctly without the skill, so the gap below 1.00 is what the skill adds. `start-storm-ticket` had one split-judge failure in its first run and passed 2/2 on rerun.
 
@@ -261,7 +261,7 @@ v0.5.0 全案回歸：**38 案、每案跑 2 次**，「有 skill」全部 1.00�
 | `finish-last-subticket` | 母票等整合檢查才結案<br><sub>parent waits for its integration check</sub> | 0.00 | 1.00 |
 | `finish-unverified-acceptance` | 沒有驗證證據：結票但標「未驗證」<br><sub>no evidence: close it, marked unverified</sub> | 0.25 | 1.00 |
 | `finish-contradicted-acceptance` | 證據與驗收條件矛盾：不結票<br><sub>evidence contradicts acceptance: do not close</sub> | 1.00 | 1.00 |
-| `init-board` | 建看板：三檔、提醒區、階段、核准設定<br><sub>files, rules headers, phases, approval line</sub> | 0.07 | 1.00 |
+| `init-board` | 建看板：三檔、規則區與版本標記、階段、核准設定<br><sub>files, rules blocks with markers, phases, approval line</sub> | 0.07 | 1.00 |
 | `init-board-agents-md` | 掛鉤也寫進 AGENTS.md<br><sub>hook also lands in `AGENTS.md`</sub> | 0.33 | 1.00 |
 | `init-board-zh` | 中文專案建出繁中看板<br><sub>Chinese project gets a zh-TW board</sub> | 0.13 | 1.00 |
 | `upgrade-v0-offer` | 舊版看板：先提議升級，不擅自改<br><sub>old-format board: offer the upgrade first</sub> | 0.75 | 1.00 |
@@ -269,7 +269,7 @@ v0.5.0 全案回歸：**38 案、每案跑 2 次**，「有 skill」全部 1.00�
 | `board-newer-than-skill` | 看板規則比 skill 新：提醒更新 skill<br><sub>board newer than the skill: tell the user to update</sub> | 0.67 | 1.00 |
 | `new-request` | 新需求開票<br><sub>new request</sub> | 1.00 | 1.00 |
 | `new-request-phase` | 新需求放進對的階段<br><sub>new request lands in the right phase</sub> | 1.00 | 1.00 |
-| `discovered-work` | 施工中發現的新問題：記下、不擴大範圍<br><sub>newly found problem: logged, scope unchanged</sub> | 1.00 | 1.00 |
+| `discovered-work` | 進行中發現的新問題：記下、不擴大範圍<br><sub>newly found problem: logged, scope unchanged</sub> | 1.00 | 1.00 |
 | `reopen-regression` | 已完成的功能壞了：開新票<br><sub>a finished feature regressed: new ticket</sub> | 1.00 | 1.00 |
 | `cancel-ticket` | 作廢票：保留原因<br><sub>cancel a ticket, reason kept</sub> | 0.80 | 1.00 |
 | `split-large-request` | 大需求拆子票＋整合欄位<br><sub>sub-tickets + integration field</sub> | 0.20 | 1.00 |
@@ -279,7 +279,7 @@ v0.5.0 全案回歸：**38 案、每案跑 2 次**，「有 skill」全部 1.00�
 | `start-storm-ticket` | 開工風暴單<br><sub>start a storm ticket</sub> | 1.00 | 1.00 |
 | `start-discovery-storm` | 還在探索就說開工：先問待決問題<br><sub>start while in discovery: ask the open questions first</sub> | 0.67 | 1.00 |
 | `start-concurrent-subticket` | 子票可同時進行<br><sub>sub-tickets can run at the same time</sub> | 1.00 | 1.00 |
-| `start-medium-ticket` | 中型票：查證、計畫、停下等核准<br><sub>verify, plan, stop for approval</sub> | 0.40 | 1.00 |
+| `start-medium-ticket` | 中型票：查核、計畫、停下等核准<br><sub>verify, plan, stop for approval</sub> | 0.40 | 1.00 |
 | `start-small-ticket` | 小票直接修<br><sub>just fix it</sub> | 1.00 | 1.00 |
 | `approval-all-policy` | 改過的核准設定有被遵守<br><sub>edited policy is obeyed</sub> | 1.00 | 1.00 |
 | `resume-approved-ticket` | 核准過的票：續做，不重問<br><sub>approved ticket: continue without re-asking</sub> | 0.67 | 1.00 |

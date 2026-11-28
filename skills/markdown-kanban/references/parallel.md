@@ -1,6 +1,6 @@
 # Several sessions on one board
 
-Read this when you start a ticket and `doing.md` already holds a ticket whose **Owner** is not you (another AI session working in the same folder right now).
+Read this when you write **Owner** on a ticket you start (the format is below), and when you start or continue a ticket and `doing.md` already holds a ticket whose **Owner** is not you (another AI session working in the same folder right now).
 
 ## Owner
 
