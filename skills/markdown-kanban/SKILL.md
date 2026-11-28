@@ -72,6 +72,8 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 
 ## Hygiene check (after every board edit)
 
+If Node is available, run `node <this skill's folder>/scripts/lint-board.mjs` (as a Claude Code plugin it runs automatically after each board edit) and fix every error it reports. Then check:
+
 - [ ] No strikethrough (`~~`), ✅-in-place, or "moved to done.md" pointer lines anywhere
 - [ ] `doing.md` holds only tickets truly in progress (or the placeholder)
 - [ ] `backlog.md` holds only unstarted tickets
