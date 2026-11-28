@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: parallel-finish-keeps-others
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    APP-15 is finished: the placeholder now reads "Search notes", I checked it in the browser and tests pass. Update the board.
+context:
+  scaffold_script: setup.sh

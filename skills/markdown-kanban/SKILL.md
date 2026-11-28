@@ -46,11 +46,11 @@ Don't rewrite, re-summarize or reorder existing entries, and don't copy history 
 
 **Start a ticket** — follow the start ritual in the header of `doing.md`:
 
-1. **Move**: cut the ticket from `backlog.md` into "In progress", replacing the placeholder.
+1. **Move**: re-read `doing.md`. Another session's ticket in progress there (different **Owner**)? Read `references/parallel.md` first. Then cut the ticket from `backlog.md` into "In progress" (replacing the placeholder, if any) and add **Owner** (`<conversation title> · $CLAUDE_CODE_SESSION_ID · start time`, as far as you can get them — see `references/parallel.md`) and **Touches**.
 2. **Verify**: compare the current code/data with the ticket. Mismatch → stop and report.
 3. **Plan**.
 4. **Approve**: read the **Approval before coding** setting in `doing.md` (default `medium, large, storm`). If it covers this ticket, reply with what you verified, the plan, and an explicit question asking the user to approve it — then **stop**; write no code until they do. When they approve, record it in **Approved**.
-5. **Build.** Update **Progress** at each milestone and before you stop or the user switches topic. Asked to continue a ticket already in `doing.md`: take over its **Owner**, follow **Progress**, and don't re-ask for an approval it records.
+5. **Build.** Update **Progress** at each milestone and before you stop or the user switches topic. Asked to continue a ticket already in `doing.md`: replace its **Owner** with yours, follow **Progress**, and don't re-ask for the approval it records for that plan (work outside the recorded plan still follows the approval setting).
 
 Sizing: **small** = one obvious change, a few lines, no design choice, no data/API/schema change. Anything else is **medium** or **large**. A **Size** field on the ticket wins. When unsure, treat it as medium.
 
@@ -92,6 +92,7 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 | Moving a 🌩️ ticket to `doing.md` to discuss or split it | It stays in `backlog.md` until the user starts it |
 | Filling in a `discovery` ticket's open questions yourself when asked to start | Ask them; defaults only as user-accepted 📌 assumptions |
 | Refusing to start a sub-ticket because another is in progress | Several may run at once; only **Depends on** makes one wait |
+| Editing or "tidying" another session's ticket in `doing.md` | Touch only your own; check **Touches** overlap before starting |
 | Executing a 🌩️ ticket as written | Re-review first (`references/conventions.md`) |
 | Coding a medium ticket right after moving it | Verify, plan, then stop for approval |
 | One huge ticket for a multi-part feature | Parent + shippable sub-tickets `[ID]a`, `[ID]b` |
