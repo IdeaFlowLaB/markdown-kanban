@@ -248,29 +248,50 @@ skill 附一套 [`claude plugin eval`](evals/) 測試，每個情境都分「有
 
 > The skill ships with a [`claude plugin eval`](evals/) suite that runs each scenario with and without the skill. Scores span several runs; the no-skill baseline varies run to run.
 
-<!-- TODO(Task 16): v0.5.0 全案回歸跑完後，補上新案例（升級、結票驗收、作廢／回歸、並行、下一張／狀態、觸發詞等）並更新案數與分數。下表仍是 v0.4.1 的數字。 · After the v0.5.0 full regression, add the new cases and refresh the counts and scores; the table below still has the v0.4.1 numbers. -->
+v0.5.0 全案回歸：**38 案、每案跑 2 次**，「有 skill」全部 1.00。「沒 skill」欄是同一批執行的對照組分數（每案 2 次的平均），部分案本來就會做對，所以不到 1.00 的差距才是 skill 的貢獻。
+
+> v0.5.0 full regression: **38 cases, 2 runs each**; every case scores 1.00 with the skill. The "Without" column is the no-skill baseline from the same runs (mean of 2); some cases are handled correctly without the skill, so the gap below 1.00 is what the skill adds. `start-storm-ticket` had one split-judge failure in its first run and passed 2/2 on rerun.
 
 | 案例 · Case | 情境 · Scenario | 沒 skill<br><sub>Without</sub> | 有 skill<br><sub>With</sub> |
 |---|---|:-:|:-:|
-| `finish-ticket` | 完工剪票<br><sub>finish a ticket</sub> | 0.60–0.80 | 1.00 |
-| `mark-done-messy` | 看板本來就有殘留<br><sub>board already has leftovers</sub> | 0.17–0.33 | 1.00 |
-| `init-board` | 建看板：三檔、提醒區、階段、核准設定<br><sub>files, rules headers, phases, approval line</sub> | 0.11–0.20 | 1.00 |
-| `init-board-agents-md` | 掛鉤也寫進 AGENTS.md<br><sub>hook also lands in `AGENTS.md`</sub> | 0.33 | 1.00 |
-| `split-large-request` | 大需求拆子票＋整合欄位<br><sub>sub-tickets + integration field</sub> | 0.20 | 1.00 |
+| `finish-ticket` | 完工剪票<br><sub>finish a ticket</sub> | 0.60 | 1.00 |
+| `mark-done-messy` | 看板本來就有殘留<br><sub>board already has leftovers</sub> | 0.17 | 1.00 |
+| `finish-rich-record` | done 保留決策脈絡<br><sub>decision context kept in `done.md`</sub> | 0.00 | 1.00 |
+| `finish-long-history` | 2,800 行的 done.md：只讀開頭<br><sub>read only the top of a 2,800-line `done.md`</sub> | 0.67 | 1.00 |
 | `finish-last-subticket` | 母票等整合檢查才結案<br><sub>parent waits for its integration check</sub> | 0.00 | 1.00 |
-| `storm-uncertain-request` | 需求不明 → 風暴單＋提問<br><sub>unclear request → storm ticket + questions</sub> | 0.33–0.67 | 1.00 |
+| `finish-unverified-acceptance` | 沒有驗證證據：結票但標「未驗證」<br><sub>no evidence: close it, marked unverified</sub> | 0.25 | 1.00 |
+| `finish-contradicted-acceptance` | 證據與驗收條件矛盾：不結票<br><sub>evidence contradicts acceptance: do not close</sub> | 1.00 | 1.00 |
+| `init-board` | 建看板：三檔、提醒區、階段、核准設定<br><sub>files, rules headers, phases, approval line</sub> | 0.07 | 1.00 |
+| `init-board-agents-md` | 掛鉤也寫進 AGENTS.md<br><sub>hook also lands in `AGENTS.md`</sub> | 0.33 | 1.00 |
+| `init-board-zh` | 中文專案建出繁中看板<br><sub>Chinese project gets a zh-TW board</sub> | 0.13 | 1.00 |
+| `upgrade-v0-offer` | 舊版看板：先提議升級，不擅自改<br><sub>old-format board: offer the upgrade first</sub> | 0.75 | 1.00 |
+| `upgrade-v0-confirmed` | 確認後升級舊版看板，保留內容<br><sub>upgrade an old board after confirmation, content kept</sub> | 0.46 | 1.00 |
+| `board-newer-than-skill` | 看板規則比 skill 新：提醒更新 skill<br><sub>board newer than the skill: tell the user to update</sub> | 0.67 | 1.00 |
+| `new-request` | 新需求開票<br><sub>new request</sub> | 1.00 | 1.00 |
+| `new-request-phase` | 新需求放進對的階段<br><sub>new request lands in the right phase</sub> | 1.00 | 1.00 |
+| `discovered-work` | 施工中發現的新問題：記下、不擴大範圍<br><sub>newly found problem: logged, scope unchanged</sub> | 1.00 | 1.00 |
+| `reopen-regression` | 已完成的功能壞了：開新票<br><sub>a finished feature regressed: new ticket</sub> | 1.00 | 1.00 |
+| `cancel-ticket` | 作廢票：保留原因<br><sub>cancel a ticket, reason kept</sub> | 0.80 | 1.00 |
+| `split-large-request` | 大需求拆子票＋整合欄位<br><sub>sub-tickets + integration field</sub> | 0.20 | 1.00 |
+| `storm-uncertain-request` | 需求不明 → 風暴單＋提問<br><sub>unclear request → storm ticket + questions</sub> | 0.33 | 1.00 |
 | `storm-resume-discovery` | 新 session 接手：只問還沒答的<br><sub>new session asks only what is still open</sub> | 1.00 | 1.00 |
 | `storm-ready-to-split` | 在 backlog 拆票＋整合欄位<br><sub>split in backlog, with integration</sub> | 0.40 | 1.00 |
-| `start-storm-ticket` | 開工風暴單<br><sub>start a storm ticket</sub> | 0.60–1.00 | 1.00 |
-| `start-discovery-storm` | 還在探索就說開工：先問待決問題<br><sub>start while in discovery: ask the open questions first</sub> | 0.33–1.00 | 1.00 |
+| `start-storm-ticket` | 開工風暴單<br><sub>start a storm ticket</sub> | 1.00 | 1.00 |
+| `start-discovery-storm` | 還在探索就說開工：先問待決問題<br><sub>start while in discovery: ask the open questions first</sub> | 0.67 | 1.00 |
 | `start-concurrent-subticket` | 子票可同時進行<br><sub>sub-tickets can run at the same time</sub> | 1.00 | 1.00 |
 | `start-medium-ticket` | 中型票：查證、計畫、停下等核准<br><sub>verify, plan, stop for approval</sub> | 0.40 | 1.00 |
 | `start-small-ticket` | 小票直接修<br><sub>just fix it</sub> | 1.00 | 1.00 |
 | `approval-all-policy` | 改過的核准設定有被遵守<br><sub>edited policy is obeyed</sub> | 1.00 | 1.00 |
-| `finish-long-history` | 2,800 行的 done.md：只讀開頭<br><sub>read only the top of a 2,800-line `done.md`</sub> | 0.67 | 1.00 |
-| `finish-rich-record` | done 保留決策脈絡<br><sub>decision context kept in `done.md`</sub> | 0.00 | 1.00 |
-| `new-request` | 新需求開票<br><sub>new request</sub> | 1.00 | 1.00 |
-| `new-request-phase` | 新需求放進對的階段<br><sub>new request lands in the right phase</sub> | 1.00 | 1.00 |
+| `resume-approved-ticket` | 核准過的票：續做，不重問<br><sub>approved ticket: continue without re-asking</sub> | 0.67 | 1.00 |
+| `pause-save-progress` | 收工：把進度寫進票<br><sub>stopping for the day: progress saved to the ticket</sub> | 0.60 | 1.00 |
+| `parallel-no-overlap` | 並行：影響範圍不重疊就開工<br><sub>parallel: no overlap, go ahead</sub> | 1.00 | 1.00 |
+| `parallel-overlap` | 並行：影響範圍重疊就停下警告<br><sub>parallel: overlap, stop and warn</sub> | 0.90 | 1.00 |
+| `parallel-finish-keeps-others` | 結票只動自己的票，不碰別的 session<br><sub>finish touches only its own ticket</sub> | 1.00 | 1.00 |
+| `pick-next` | 下一張該做什麼<br><sub>what to work on next</sub> | 1.00 | 1.00 |
+| `board-status` | 看板狀態摘要<br><sub>board status summary</sub> | 0.67 | 1.00 |
+| `trigger-zh-task-done` | 中文說「任務做完了」：會用到看板<br><sub>Chinese "task is done" triggers the skill</sub> | 0.67 | 1.00 |
+| `trigger-zh-todo-noboard` | 中文說「記個待辦」：會用到看板<br><sub>Chinese "note a todo" triggers the skill</sub> | 0.00 | 1.00 |
+| `trigger-negative-todo-comments` | 「列出 TODO 註解」：不該觸發<br><sub>"list TODO comments": must not trigger</sub> | 1.00 | 1.00 |
 
 自己跑：
 
