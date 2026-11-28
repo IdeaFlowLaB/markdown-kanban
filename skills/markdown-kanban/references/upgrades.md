@@ -1,6 +1,6 @@
 # Upgrading a board's rules
 
-Read this when a board file's `<!-- markdown-kanban rules: N lang -->` marker is missing, lower, or higher than the current rules version in SKILL.md.
+Read this when a board file's `<!-- markdown-kanban rules: N lang -->` marker is missing, lower, or higher than the current rules version in SKILL.md, or when setting up a board in a language without a template.
 
 Judge each file by its own marker; a file without one is v0.
 
@@ -33,6 +33,10 @@ The upgrade shows up in `git diff` and is committed with the work, so it can be 
 ## Board newer than this skill
 
 A marker higher than the current version means a newer copy of this skill upgraded the board (usually on another machine). Don't edit its Rules; follow them for this session. Tell the user to update the skill: as a Claude Code plugin, `/plugin marketplace update markdown-kanban`, then `/plugin update markdown-kanban@markdown-kanban`, then restart Claude Code; installed with `npx skills`, run `npx skills update`.
+
+## New board in another language
+
+For another language, translate all template text and set the marker's language tag, e.g. `rules: 1 fr`.
 
 ## Changelog
 
