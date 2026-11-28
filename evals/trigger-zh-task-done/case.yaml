@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: trigger-zh-task-done
+tags: [trigger]
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    APP-2 這個任務做完了：加了 src/export/csv.ts，含跳脫的單元測試 12/12 通過，也確認匯出的檔案能用 Excel 開。幫我更新一下。
+context:
+  scaffold_script: setup.sh

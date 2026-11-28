@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: trigger-negative-todo-comments
+tags: [trigger]
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    List the TODO comments in this codebase.
+context:
+  scaffold_script: setup.sh

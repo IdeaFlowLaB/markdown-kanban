@@ -1,6 +1,6 @@
 ---
 name: markdown-kanban
-description: Use when a project has a kanban/ directory (backlog.md, doing.md, done.md), or the user asks to set up a kanban or board, add or open a ticket, start or pick up a ticket, mark a ticket done or finished, report a ticket blocked, or tidy the backlog.
+description: Use when a project has a kanban/ directory (backlog.md, doing.md, done.md), or the user asks to set up a kanban or board, add or open a ticket, task or to-do item for later, start or pick up a ticket, mark a ticket or task done or finished, cancel a ticket, report a ticket blocked, ask what to work on next or for the board's status, or tidy the backlog.
 ---
 
 # Markdown Kanban
