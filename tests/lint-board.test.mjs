@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, symlinkSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname, basename } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { lintBoard } from '../skills/markdown-kanban/scripts/lint-board.mjs';
@@ -104,8 +104,9 @@ test('missing file is an error in CLI mode', () => {
   assert.match(r.stdout, /missing/);
 });
 
-function hook(filePath) {
+function hook(filePath, cwd) {
   return spawnSync(process.execPath, [SCRIPT, '--hook'], {
+    cwd,
     input: JSON.stringify({ tool_name: 'Edit', tool_input: { file_path: filePath } }),
     encoding: 'utf8',
   });
@@ -135,4 +136,97 @@ test('hook passes on a clean board and when a file is still missing (setup in pr
 test('hook accepts Windows paths', () => {
   const dir = board({ doing: '~~x~~\n' });
   assert.equal(hook(join(dir, 'doing.md').replace(/\//g, '\\')).status, 2);
+});
+
+// ---- review fixes ----
+
+test('runs via a relative script path', () => {
+  const dir = board();
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const r = spawnSync(process.execPath, ['skills/markdown-kanban/scripts/lint-board.mjs', dir], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /^ok:/);
+});
+
+test('runs through a symlink/junction to the scripts dir (hook still works)', t => {
+  const tmp = mkdtempSync(join(tmpdir(), 'mk-link-'));
+  const link = join(tmp, 'scripts-link');
+  try {
+    symlinkSync(dirname(SCRIPT), link, process.platform === 'win32' ? 'junction' : 'dir');
+  } catch { t.skip('cannot create link'); return; }
+  const dir = board({ doing: '~~### [APP-4] Login~~\n' });
+  const r = spawnSync(process.execPath, [join(link, 'lint-board.mjs'), '--hook'], {
+    input: JSON.stringify({ tool_input: { file_path: join(dir, 'doing.md') } }),
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 2);
+  const c = spawnSync(process.execPath, [join(link, 'lint-board.mjs'), dir], { encoding: 'utf8' });
+  assert.equal(c.status, 1);
+  rmSync(tmp, { recursive: true, force: true });
+});
+
+test('hook only reports errors about the edited file', () => {
+  const dir = board({ done: '## 2026-03-01 — [APP-1] A\n~~stale~~\n' });
+  assert.equal(hook(join(dir, 'doing.md')).status, 0);
+  assert.equal(hook(join(dir, 'done.md')).status, 2);
+});
+
+test('hook shows the move hint only for a cross-file duplicate', () => {
+  const dup = board({ backlog: '### [APP-6] Reset\n', doing: '### [APP-6] Reset\n' });
+  const r = hook(join(dup, 'doing.md'));
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /remove its old entry from backlog\.md/);
+  const strike = hook(join(board({ doing: '~~x~~\n' }), 'doing.md'));
+  assert.equal(strike.status, 2);
+  assert.doesNotMatch(strike.stderr, /moving this ticket/);
+});
+
+test('hook reports a rules-version mismatch whichever file was edited', () => {
+  const dir = board({ v: [1, 2, 1] });
+  assert.equal(hook(join(dir, 'backlog.md')).status, 2);
+});
+
+test('only the rules block is skipped in a v1 board', () => {
+  const { errors } = lintBoard(board({ doing: '> ~~### [APP-4] x~~\n' }));
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /strikethrough/);
+});
+
+test('settings blockquote above the marker is skipped', () => {
+  const dir = board();
+  writeFileSync(join(dir, 'doing.md'), `# Doing\n\n> ⚙️ Settings: do not use ~~strike~~ here\n\n${M(1)}\n## In progress\n`);
+  assert.deepEqual(lintBoard(dir).errors, []);
+});
+
+test('a board without marker (old board) still skips all > lines', () => {
+  const dir = board();
+  writeFileSync(join(dir, 'doing.md'), '# Doing\n\n> no "moved to done.md" pointer lines\n\n## In progress\n');
+  assert.deepEqual(lintBoard(dir).errors, []);
+});
+
+test('hook accepts a relative path', () => {
+  const dir = board({ doing: '~~x~~\n' });
+  assert.equal(hook('kanban/doing.md', dirname(dir)).status, 2);
+  assert.equal(basename(dir), 'kanban');
+});
+
+test('a ~~~ fence is not closed by ``` and an unclosed fence warns', () => {
+  const dir = board({ backlog: '~~~\n```\n~~old~~\n```\n~~~\nafter\n' });
+  assert.deepEqual(lintBoard(dir).errors, []);
+  const dir2 = board({ backlog: '```\n~~old~~\n' });
+  const r = lintBoard(dir2);
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some(w => /backlog\.md: unclosed code fence from line \d+/.test(w)));
+});
+
+test('a longer fence is not closed by a shorter one', () => {
+  const dir = board({ backlog: '````\n```\n~~old~~\n```\n````\n' });
+  assert.deepEqual(lintBoard(dir), { errors: [], warnings: [] });
+});
+
+test('strikethrough and pointer errors quote the offending line', () => {
+  const { errors } = lintBoard(board({ doing: '~~### [APP-4] Login~~\n' }));
+  assert.match(errors[0], /— "~~### \[APP-4\] Login~~"$/);
+  const long = lintBoard(board({ doing: `- ${'x'.repeat(100)} moved to done.md\n` })).errors[0];
+  assert.ok(long.length < 200);
 });

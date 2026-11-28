@@ -2,9 +2,9 @@
 // markdown-kanban board linter. No dependencies.
 //   node lint-board.mjs [kanban-dir]   print problems; exit 1 on errors
 //   node lint-board.mjs --hook         Claude Code PostToolUse hook (JSON on stdin); exit 2 on errors
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, realpathSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 export const RULES_VERSION = 1;
 const FILES = ['backlog.md', 'doing.md', 'done.md'];
@@ -13,16 +13,34 @@ const ID = '[A-Za-z][A-Za-z0-9]*-\\d+[a-z]?';
 const POINTER = /(moved|→)\s*(to\s*)?done\.md|(已|已經)?(移|搬)(至|到|去)\s*done\.md/i;
 const DEPENDS = /\*\*(Depends on|依賴)\*\*\s*[:：](.*)$/;
 
-// Blank out fenced code, inline code and header lines (`>` quotes, HTML comments),
-// keeping line numbers, so rule text and examples are never linted.
+const START = /<!--\s*markdown-kanban rules:/;
+const END = /<!--\s*\/markdown-kanban rules\s*-->/;
+
+// Blank out fenced code, inline code and rule text, keeping line numbers, so rule text and
+// examples are never linted. With a rules marker only the marked block (and the `>` Settings
+// lines above it) is skipped; an old board without marker skips every `>` line.
 function bodyLines(text) {
-  let fenced = false;
-  return text.split(/\r?\n/).map(line => {
-    if (/^\s*(```|~~~)/.test(line)) { fenced = !fenced; return ''; }
-    if (fenced || /^\s*>/.test(line) || /^\s*<!--.*-->\s*$/.test(line)) return '';
+  const raw = text.split(/\r?\n/);
+  const start = raw.findIndex(l => START.test(l));
+  let end = -1;
+  if (start >= 0) { end = raw.findIndex((l, i) => i >= start && END.test(l)); if (end < 0) end = raw.length - 1; }
+  let fence = null;
+  const lines = raw.map((line, i) => {
+    if (start >= 0 && i >= start && i <= end) return '';
+    const f = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fence) {
+      if (f && f[1][0] === fence.ch && f[1].length >= fence.len && /^\s*[`~]+\s*$/.test(line)) fence = null;
+      return '';
+    }
+    if (f) { fence = { ch: f[1][0], len: f[1].length, line: i + 1 }; return ''; }
+    if (/^\s*>/.test(line) && (start < 0 || i < start)) return '';
+    if (/^\s*<!--.*-->\s*$/.test(line)) return '';
     return line.replace(/`[^`]*`/g, '');
   });
+  return { lines, raw, unclosed: fence ? fence.line : null };
 }
+
+const snippet = l => { const t = l.trim(); return ` — "${t.length > 60 ? t.slice(0, 57) + '...' : t}"`; };
 
 function entryIds(file, lines) {
   const re = file === 'done.md'
@@ -54,10 +72,11 @@ export function lintBoard(dir) {
   const where = new Map();
   const deps = [];
   for (const [f, raw] of Object.entries(texts)) {
-    const lines = bodyLines(raw);
+    const { lines, raw: rawLines, unclosed } = bodyLines(raw);
+    if (unclosed) warnings.push(`${f}: unclosed code fence from line ${unclosed}`);
     lines.forEach((line, i) => {
-      if (line.includes('~~')) errors.push(`${f}:${i + 1}: strikethrough; cut the ticket instead`);
-      if (f !== 'done.md' && POINTER.test(line)) errors.push(`${f}:${i + 1}: "moved to done.md" pointer line; delete it`);
+      if (line.includes('~~')) errors.push(`${f}:${i + 1}: strikethrough; cut the ticket instead${snippet(rawLines[i])}`);
+      if (f !== 'done.md' && POINTER.test(line)) errors.push(`${f}:${i + 1}: "moved to done.md" pointer line; delete it${snippet(rawLines[i])}`);
     });
     let current = null;
     for (const line of lines) {
@@ -86,27 +105,43 @@ async function readStdin() {
   return s;
 }
 
+// Only problems about the edited file (plus version mismatches) are worth interrupting for.
+function relevantTo(file, errors) {
+  const out = [];
+  let hint = null;
+  for (const e of errors) {
+    const dup = e.match(/^\[[^\]]+\] has an entry in both (\S+) and (\S+);/);
+    if (e.startsWith(`${file}:`) || e.startsWith('rules versions differ') || e.endsWith(` appears twice in ${file}`)) out.push(e);
+    else if (dup && (dup[1] === file || dup[2] === file)) { out.push(e); hint = dup[1] === file ? dup[2] : dup[1]; }
+  }
+  return { out, hint };
+}
+
 async function main() {
   if (process.argv.includes('--hook')) {
     let input = {};
-    try { input = JSON.parse(await readStdin()); } catch { process.exit(0); }
+    try { input = JSON.parse(await readStdin()); } catch { return; }
     const fp = String(input?.tool_input?.file_path || '');
-    if (!/[\\/]kanban[\\/](backlog|doing|done)\.md$/.test(fp)) process.exit(0);
-    const dir = dirname(fp.replace(/\\/g, '/'));
-    if (!FILES.every(f => existsSync(join(dir, f)))) process.exit(0); // setup still in progress
-    const { errors } = lintBoard(dir);
-    if (errors.length) {
-      console.error(`markdown-kanban lint found problems in ${dir}:\n${errors.map(e => `- ${e}`).join('\n')}\n(If you are in the middle of moving a ticket, finish the move first.)`);
-      process.exit(2);
+    if (!/(^|[\\/])kanban[\\/](backlog|doing|done)\.md$/.test(fp)) return;
+    const norm = fp.replace(/\\/g, '/');
+    const dir = dirname(norm);
+    if (!FILES.every(f => existsSync(join(dir, f)))) return; // setup still in progress
+    const { out, hint } = relevantTo(norm.split('/').pop(), lintBoard(dir).errors);
+    if (out.length) {
+      console.error(`markdown-kanban lint found problems in ${dir}:\n${out.map(e => `- ${e}`).join('\n')}` +
+        (hint ? `\n(If you are moving this ticket, this clears once you remove its old entry from ${hint}.)` : ''));
+      process.exitCode = 2;
     }
-    process.exit(0);
+    return;
   }
   const dir = resolve(process.argv[2] || 'kanban');
   const { errors, warnings } = lintBoard(dir);
   for (const w of warnings) console.log(`warning: ${w}`);
   for (const e of errors) console.log(`error: ${e}`);
   if (!errors.length) console.log(`ok: ${dir}`);
-  process.exit(errors.length ? 1 : 0);
+  process.exitCode = errors.length ? 1 : 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main();
+// realpath on both sides: Node resolves symlinks/junctions in import.meta.url but not in argv[1]
+const isMain = () => { try { return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1]); } catch { return false; } };
+if (process.argv[1] && isMain()) main();
