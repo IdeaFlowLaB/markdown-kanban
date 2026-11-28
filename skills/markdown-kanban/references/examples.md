@@ -44,4 +44,4 @@
 
 ❌ A single `KANBAN.md` with `## Todo / ## Doing / ## Done` sections.
 
-✅ `kanban/backlog.md`, `kanban/doing.md`, `kanban/done.md` from the templates, plus the Kanban section appended to `CLAUDE.md` so every future session reads `doing.md` before starting work.
+✅ `kanban/backlog.md`, `kanban/doing.md`, `kanban/done.md` from the templates, plus the Kanban section appended to the agent instruction files (`CLAUDE.md`, `AGENTS.md`) so every future session reads `doing.md` before starting work.

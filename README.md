@@ -61,6 +61,10 @@ npx skills add IdeaFlowLaB/markdown-kanban
 
 > **Manual**: copy `skills/markdown-kanban/` into `~/.claude/skills/` (or your project's `.claude/skills/`).
 
+內建繁體中文與英文兩套範本：用繁中建看板會直接複製繁中範本，其他語言用英文範本（必要時翻譯）。
+
+> Ships with Traditional Chinese and English templates: a Traditional Chinese board is copied from the zh-TW templates as is; any other language starts from the English ones (translated if needed).
+
 ### 更新 · Update
 
 裝好之後**不會自動更新**。Claude Code 預設只自動更新官方 marketplace，第三方的要自己打開。
@@ -93,13 +97,17 @@ npx skills update    # 更新 · update
 
 > **Manual**: copy `skills/markdown-kanban/` again.
 
+更新 skill 之後，看板的 📘 規則區會自動升級成新版，你的 ⚙️ 設定不會被動到；v0.5.0 以前建的舊看板，第一次會先問過你再遷移。如果看板比你裝的 skill 還新（例如在別台電腦升級過），agent 會照看板上的規則做，並提醒你更新。
+
+> After an update, each board's 📘 Rules block is upgraded automatically and your ⚙️ Settings are left alone; a board made before v0.5.0 is migrated only after you say yes the first time. If a board is newer than the installed skill (upgraded on another machine), the agent follows the board's rules and reminds you to update.
+
 ## 使用 · Use
 
 在任何專案裡說「**幫這個專案建一個看板**」。
 
 > In any project, say "**Set up a kanban board for this project.**"
 
-會建好 `kanban/` 三個檔，並在 agent 的指令檔加一小段看板掛鉤：Claude Code 是 `CLAUDE.md`，Codex、Cursor 等是 `AGENTS.md`，兩個都有就兩個都加。之後每個 session 開工前都會先讀 `doing.md`。如果你的 agent 兩個檔都不讀，請把[這段掛鉤](skills/markdown-kanban/templates/en/claude-md-snippet.md)貼進它的專案規則。
+會建好 `kanban/` 三個檔，並在 agent 的指令檔加一小段看板掛鉤：Claude Code 是 `CLAUDE.md`，Codex、Cursor 等是 `AGENTS.md`，兩個都有就兩個都加。之後每個 session 開工前都會先讀 `doing.md`。如果你的 agent 兩個檔都不讀，請把[這段掛鉤](skills/markdown-kanban/templates/zh-TW/claude-md-snippet.md)貼進它的專案規則。
 
 > This creates the three files in `kanban/` and appends a short Kanban section to your agent instruction file — `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex, Cursor and others (both, if both exist) — so every future session reads `doing.md` first. If your agent reads neither, paste [the snippet](skills/markdown-kanban/templates/en/claude-md-snippet.md) into its project rules.
 
@@ -113,7 +121,12 @@ npx skills update    # 更新 · update
 | 「我們要做筆記分享：分享連結、權限、撤銷畫面。」<br><sub>"We need note sharing with links, permissions and a revoke screen."</sub> | 一張母票拆成可以各自實作、驗證的子票 `[APP-7a]`、`[APP-7b]`……，母票另寫一條**整合**檢查<br><sub>a parent split into sub-tickets that can each be built and verified, plus an **Integration** check</sub> |
 | 「筆記要能離線編輯，但我還不知道衝突要怎麼處理。」<br><sub>"Notes should work offline, but I don't know how conflicts should work."</sub> | 先開一張 🌩️ 風暴單列出待決問題，跟你談定之後才拆票<br><sub>one 🌩️ storm ticket with open questions, settled with you before any split</sub> |
 | 「開始做 APP-7a。」<br><sub>"Start APP-7a."</sub> | 開工：剪到 `doing.md`，走開工儀式：查證 → 計畫 →（核准）→ 實作<br><sub>started: cut into `doing.md`, then verify → plan → (approval) → build</sub> |
-| 「APP-7a 做完了，測試全過。」<br><sub>"APP-7a is done, tests pass."</sub> | 剪到 `done.md` 最上方，寫明做了什麼、怎麼驗證<br><sub>cut into `done.md` (newest first) with what shipped and how it was verified</sub> |
+| 「APP-7a 做完了，測試全過。」<br><sub>"APP-7a is done, tests pass."</sub> | 逐條對照驗收，剪到 `done.md` 最上方，寫明做了什麼、怎麼驗證；沒證據的項目標明「使用者確認、未驗證」<br><sub>checks each acceptance item, cuts it into `done.md` (newest first) with what shipped and how it was verified; items with no evidence are marked "confirmed by user, not verified"</sub> |
+| 「下一張做什麼？」<br><sub>"What should I work on next?"</sub> | 依階段順序和依賴推薦 1–3 張可以開工的票並說明理由，不改看板<br><sub>recommends 1–3 ready tickets by phase order and dependencies, with reasons; changes nothing</sub> |
+| 「看板狀態？」<br><sub>"Board status?"</sub> | 摘要進行中的票（負責、進度、卡住的）、接下來要做的和最近完成的，不改看板<br><sub>summarizes what is in progress (owner, progress, blocked), what is next and what was finished recently; changes nothing</sub> |
+| 「APP-3 不做了。」<br><sub>"Drop APP-3."</sub> | 剪到 `done.md` 最上方標成 ✖，寫明原因和誰決定的<br><sub>cut into `done.md` marked ✖, with why and who decided</sub> |
+| 「CSV 匯出又壞了。」<br><sub>"CSV export is broken again."</sub> | 不改舊紀錄，另開一張新票，註明是哪張票的回歸<br><sub>a new ticket naming the old one; the old `done.md` entry is never edited</sub> |
+| （另一個視窗）「開始做 APP-14。」<br><sub>(in a second window) "Start APP-14."</sub> | 重讀 `doing.md`；影響範圍和另一個 session 的票重疊就停下來問你<br><sub>re-reads `doing.md`; if its **Touches** overlap another session's ticket, stops and asks</sub> |
 
 看板語言跟著你的專案走，票用什麼語言寫都可以。
 
@@ -121,25 +134,28 @@ npx skills update    # 更新 · update
 
 ## 看板長什麼樣子 · What the board looks like
 
-每個看板檔最上方都帶著自己的規則，不管是人，還是沒載入這個 skill 的 agent，打開就看得懂。
+每個看板檔最上方都帶著自己的規則，不管是人，還是沒載入這個 skill 的 agent，打開就看得懂。標頭分兩區：⚙️ **設定**（在 `doing.md`，由你修改）和 📘 **規則**（這個 skill 的流程，附版本標記，skill 更新時自動升級，不會動到你的設定）。
 
-> Every board file starts with its own rules, so anyone who opens it — a person, or an agent that never loaded this skill — sees how the board works.
+> Every board file starts with its own rules, so anyone who opens it — a person, or an agent that never loaded this skill — sees how the board works. The header has two parts: ⚙️ **Settings** (in `doing.md`, yours to edit) and 📘 **Rules** (this skill's procedure, with a version marker; upgraded automatically when the skill updates, without touching your settings).
 
 ### `backlog.md`
 
-依**階段**分區（最上面有一張階段出口條件表），之後是「等外部」、「下一波」（已表態要做、還沒拆票）、「後備」（附上重新排程的觸發條件）。提醒區還有**共同驗收**：每張票都要過的條件，由你自己填。
+依**階段**分區（最上面有一張階段出口條件表），之後是「等外部」、「下一波」（已表態要做、還沒拆票）、「後備」（附上重新排程的觸發條件）。
 
-> Grouped into **phases** (with a table of exit conditions), then *Waiting on others*, *Next wave* (agreed, not yet split) and *Parked* (with the trigger that would bring it back). The header also holds your **common acceptance** criteria that every ticket must meet.
+> Grouped into **phases** (with a table of exit conditions), then *Waiting on others*, *Next wave* (agreed, not yet split) and *Parked* (with the trigger that would bring it back).
 
 ### `doing.md`
 
-每張票都走**開工儀式**：移入 → 查證程式碼跟票文還對得上 → 寫計畫 → 核准 → 實作。哪些票在實作前要你核准，是一行可以直接改的設定：
+每張票都走**開工儀式**：移入（repo 有遠端就先 pull）→ 查證程式碼跟票文還對得上 → 寫計畫 → 核准 → 實作。進行中的票記下**負責**、**影響範圍**、**核准**和**進度**，換一個 session 也能接著做，不用再問一次已經核准的計畫。⚙️ 設定區有兩項由你填：哪些票在實作前要你核准（一行可以直接改的設定），以及**共同驗收**（每張票結票前都要過的條件）：
 
-> Every ticket goes through the **start ritual**: move → verify the code still matches the ticket → plan → approval → build. Which tickets need your approval before coding is one line you can edit:
+> Every ticket goes through the **start ritual**: move (pull first if the repo has a remote) → verify the code still matches the ticket → plan → approval → build. An in-progress ticket records its **Owner**, **Touches**, **Approved** and **Progress**, so another session can pick it up without asking again for a plan you already approved. Two things in ⚙️ Settings are yours: which tickets need your approval before coding (one line you can edit), and the **common acceptance** criteria every ticket must meet before it is finished:
 
 ```
-> **Approval before coding**: medium, large, storm
-> (options: `all` | `medium, large, storm` | `storm only`)
+> - **Approval before coding**: medium, large, storm
+>   (options: `all` | `medium, large, storm` | `storm only`)
+> - **Common acceptance** (checked for every ticket before it is finished):
+>   - Tests pass.
+>   - Board changes are committed together with the work.
 ```
 
 預設下，小而明確的票（錯字、一行修正）會直接動手做。
@@ -160,6 +176,10 @@ npx skills update    # 更新 · update
 - `done.md` 是決策史：**形狀／為何／裁決／執行紀錄／驗證**，新的放最上面。
 - 母票要等**整合**檢查通過才結案，不是子票全過就算完成。
 - `done.md` 預設不整份讀，舊紀錄不改寫、不重新摘要。省 context 只省在讀取，記錄時不省。
+- 結票前逐條對照驗收：證據和某條矛盾就不算完成；沒有證據但你說完成，照結並標明「使用者確認、未驗證」。
+- 不做的票標 ✖ 記進 `done.md`；舊功能壞了不改舊紀錄，另開新票。做到一半發現的新問題也另開一張票，不擴大目前的票。
+- commit 訊息帶票號（例如 `[APP-12]`）。
+- 每次改完看板跑一次 lint（重複票號、刪除線、指標行、版本標記、懸空依賴）；裝成 Claude Code plugin 時會自動跑。
 - 看板上已經存在的殘留是要清掉的違規，不是可以照抄的慣例。
 
 > - **Every ticket lives in exactly one file, in full.** Moving = cutting the whole entry, never copying or striking through.
@@ -168,6 +188,10 @@ npx skills update    # 更新 · update
 > - `done.md` is the decision history: **Shape / Why / Decisions / Log / Verification**, newest on top.
 > - A parent ticket closes only when its **Integration** check passes, not just because every sub-ticket did.
 > - `done.md` is never read whole by default, and old entries are never rewritten or re-summarized. Saving context applies to reading, never to what gets recorded.
+> - A ticket is finished only after each acceptance item is checked: evidence against an item means not finished; no evidence but you say it is done → finished, marked "confirmed by user, not verified".
+> - Dropped tickets go into `done.md` marked ✖; when old work breaks, a new ticket names it and the old entry stays as it is. New work found while doing a ticket gets its own ticket instead of widening the current one.
+> - Commit messages carry the ticket ID (e.g. `[APP-12]`).
+> - After every board edit, a lint script checks for duplicate IDs, strikethrough, pointer lines, version markers and dangling dependencies; as a Claude Code plugin it runs automatically.
 > - Leftovers already on the board are violations to clean up, not a convention to copy.
 
 ## 進階慣例 · Advanced conventions
@@ -208,11 +232,23 @@ npx skills update    # 更新 · update
 
 > Splits and rescopes are added as dated notes instead of rewriting the original ticket.
 
+### 同時開兩個 AI 視窗 · Two AI sessions at once
+
+每張進行中的票都記下**負責**（對話名稱 · session ID · 開工時間）和**影響範圍**（會改到的檔案或區塊）。另一個視窗要開工時會先重讀 `doing.md`：影響範圍和別的 session 的票重疊，就停下來告訴你是哪張票、哪個 session，讓你選擇等它做完，或改到另一個 git worktree 做。不重疊就照常開工。每個 session 只改自己的票、只 commit 自己改過的檔案。要回到某張票的對話，用 `claude --resume <session ID>`。
+
+要同時改同一區的程式碼，建議每個視窗各開一個 git worktree。
+
+> Every in-progress ticket records its **Owner** (conversation title · session ID · start time) and **Touches** (the files or areas it will change). A second window that starts a ticket re-reads `doing.md` first: if its Touches overlap another session's ticket, it stops and tells you which ticket and session, and offers to wait for it to finish or to work in a separate git worktree. No overlap → it starts normally. Each session edits only its own ticket and commits only the files it changed. To return to a ticket's conversation, run `claude --resume <session ID>`.
+>
+> To change the same area of code in parallel, give each window its own git worktree.
+
 ## 測試 · Evals
 
 skill 附一套 [`claude plugin eval`](evals/) 測試，每個情境都分「有 skill」和「沒 skill」兩組跑。分數是多次執行的結果；沒 skill 那組每次會浮動。
 
 > The skill ships with a [`claude plugin eval`](evals/) suite that runs each scenario with and without the skill. Scores span several runs; the no-skill baseline varies run to run.
+
+<!-- TODO(Task 16): v0.5.0 全案回歸跑完後，補上新案例（升級、結票驗收、作廢／回歸、並行、下一張／狀態、觸發詞等）並更新案數與分數。下表仍是 v0.4.1 的數字。 · After the v0.5.0 full regression, add the new cases and refresh the counts and scores; the table below still has the v0.4.1 numbers. -->
 
 | 案例 · Case | 情境 · Scenario | 沒 skill<br><sub>Without</sub> | 有 skill<br><sub>With</sub> |
 |---|---|:-:|:-:|

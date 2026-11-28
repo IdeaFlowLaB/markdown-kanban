@@ -1,17 +1,20 @@
 # markdown-kanban — contributor notes
 
-This repo is a Claude Code plugin **and** its own marketplace (`.claude-plugin/marketplace.json` lists one plugin with `source: "./"`). The only component is the skill in `skills/markdown-kanban/`.
+This repo is a Claude Code plugin **and** its own marketplace (`.claude-plugin/marketplace.json` lists one plugin with `source: "./"`). Its components are the skill in `skills/markdown-kanban/` and the lint hook in `hooks/hooks.json`.
 
 ## Layout
 
 - `skills/markdown-kanban/SKILL.md` — always-loaded part; keep it short. Details go in `references/`.
-- `skills/markdown-kanban/templates/` — files copied into a user's project on "set up a kanban board".
-- `evals/<case>/` — `claude plugin eval` cases: `case.yaml` (prompt + `scaffold_script`), `setup.sh` (fixture), `graders/*.md`.
+- `skills/markdown-kanban/templates/{en,zh-TW}/` — files copied into a user's project on "set up a kanban board".
+- `skills/markdown-kanban/scripts/lint-board.mjs` — board linter (shipped with the skill); `hooks/hooks.json` runs it after board edits.
+- `tests/` — `node --test tests/*.test.mjs` (lint unit tests, rules-version consistency). Not shipped.
+- `evals/<case>/` — `claude plugin eval` cases: `case.yaml` (prompt + `scaffold_script`), `setup.sh` (fixture), `graders/*.md`. `node evals/summarize.mjs` prints the newest run.
 
 ## Commands
 
 ```
 claude plugin validate .
+node --test tests/*.test.mjs
 claude plugin eval . --scaffold --allow-tools Write Edit --no-publish            # with vs. without skill
 claude plugin eval . --case mark-done-messy --runs 1 --scaffold --allow-tools Write Edit --no-publish
 ```
@@ -22,3 +25,4 @@ claude plugin eval . --case mark-done-messy --runs 1 --scaffold --allow-tools Wr
 - `description` in `SKILL.md` frontmatter states **when** to use the skill only — never a summary of the workflow.
 - Examples and fixtures use neutral, made-up domains (notes app, config loaders, reminder emails). Never copy text from a real project's board.
 - Bump `version` in both `.claude-plugin/plugin.json` and `marketplace.json` together.
+- Changing the 📘 Rules text of any template: bump the rules version (SKILL.md "Current rules version", `RULES_VERSION` in the lint script, every template marker — `node --test tests/*.test.mjs` checks they match), add a Changelog entry in `references/upgrades.md`, and change `en` and `zh-TW` together. The first v1 → v2 bump must also add an `upgrade-v1-auto` eval (the auto-upgrade path could not be tested while v1 was the only sectioned version). Eval fixtures and graders hardcode `rules: 1` on purpose; update them in the same change (`grep -rn "rules: 1" evals/`).
