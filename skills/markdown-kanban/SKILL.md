@@ -46,7 +46,7 @@ Don't rewrite, re-summarize or reorder existing entries, and don't copy history 
 
 **Start a ticket** — follow the start ritual in the header of `doing.md`:
 
-1. **Move**: re-read `doing.md`. Another session's ticket in progress there (different **Owner**)? Read `references/parallel.md` first. Then cut the ticket from `backlog.md` into "In progress" (replacing the placeholder, if any) and add **Owner** (`<conversation title> · $CLAUDE_CODE_SESSION_ID · start time`, as far as you can get them — see `references/parallel.md`) and **Touches**.
+1. **Move**: If the repo has a remote, `git pull` first (stop and report if it is not clean). Re-read `doing.md`. Another session's ticket in progress there (different **Owner**)? Read `references/parallel.md` first. Then cut the ticket from `backlog.md` into "In progress" (replacing the placeholder, if any) and add **Owner** (`<conversation title> · $CLAUDE_CODE_SESSION_ID · start time`, as far as you can get them — see `references/parallel.md`) and **Touches**.
 2. **Verify**: compare the current code/data with the ticket. Mismatch → stop and report.
 3. **Plan**.
 4. **Approve**: read the **Approval before coding** setting in `doing.md` (default `medium, large, storm`). If it covers this ticket, reply with what you verified, the plan, and an explicit question asking the user to approve it — then **stop**; write no code until they do. When they approve, record it in **Approved**.

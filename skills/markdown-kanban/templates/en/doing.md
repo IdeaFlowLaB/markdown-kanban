@@ -13,7 +13,7 @@
 > **What lives here**: only tickets actually being worked on right now. No finished tickets, no strikethrough, no "moved to done.md" pointer lines.
 >
 > **Start ritual** (every ticket):
-> 1. **Move** — re-read this file. Ticket already here? Asked to start it → stop and say who has it; asked to continue it → take it over (replace **Owner**) unless that session may still be working today — then ask. Cut the whole ticket from `backlog.md` into "In progress" below and add **Owner** (who is working on it) and **Touches** (files/areas it will change).
+> 1. **Move** — pull first if the repo has a remote. Re-read this file. Ticket already here? Asked to start it → stop and say who has it; asked to continue it → take it over (replace **Owner**) unless that session may still be working today — then ask. Cut the whole ticket from `backlog.md` into "In progress" below and add **Owner** (who is working on it) and **Touches** (files/areas it will change).
 > 2. **Verify** — check the current code and data against the ticket. If they disagree, stop and report.
 > 3. **Plan** — a few lines for a small ticket; a full plan for medium/large. 🌩️ storm tickets: re-review the design first.
 > 4. **Approve** — if the setting above covers this ticket, wait for the owner's OK before writing code, then record it in **Approved**.
