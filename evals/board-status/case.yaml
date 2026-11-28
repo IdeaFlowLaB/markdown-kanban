@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: board-status
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    Give me a quick status of the board.
+context:
+  scaffold_script: setup.sh

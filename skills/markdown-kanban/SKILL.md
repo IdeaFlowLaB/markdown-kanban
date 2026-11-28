@@ -68,6 +68,8 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 
 **Cancelled** (user drops it): cut it and write `## YYYY-MM-DD — [ID] ✖ Title (cancelled)` at the top of `done.md` with **Why** and **Decided by**. **Reopened / regression**: never edit the old entry; open a new ticket that names it. **Blocked, rescoped, or storm ticket; phases**: see `references/conventions.md`.
 
+**"What next?" / board status**: see `references/conventions.md`; recommend or report, change nothing.
+
 ## Hygiene check (after every board edit)
 
 - [ ] No strikethrough (`~~`), ✅-in-place, or "moved to done.md" pointer lines anywhere

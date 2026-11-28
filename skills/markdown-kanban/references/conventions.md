@@ -143,3 +143,14 @@ Never edit an old `done.md` entry. When finished work breaks or needs more, open
 - **Acceptance**: a link older than 1 h is rejected.
 - **Depends on**: none.
 ```
+
+## "What next?" and board status
+
+**What should I work on next?** Recommend 1–3 tickets, don't start any. Walk the current phase in `backlog.md` top-down (order = priority) and skip tickets that:
+- depend on a ticket not yet in `done.md` (Grep `done.md` for the IDs; don't read it whole);
+- are 🌩️ in `discovery` (suggest settling their open questions instead);
+- sit in Waiting on others, Next wave or Parked;
+- overlap the **Touches** of a ticket in progress.
+Say why each recommended ticket is ready and why the obvious others are not.
+
+**Board status**: report from `doing.md` (each ticket with Owner and Progress; ⛔ blocked ones with what they wait on), `backlog.md` (current phase: what is next; Waiting on others), and the newest few `done.md` entries only. Change nothing.
