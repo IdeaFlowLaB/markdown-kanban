@@ -248,9 +248,9 @@ skill 附一套 [`claude plugin eval`](evals/) 測試，每個情境都分「有
 
 > The skill ships with a [`claude plugin eval`](evals/) suite that runs each scenario with and without the skill. Scores span several runs; the no-skill baseline varies run to run.
 
-v0.5.0 全案回歸：**38 案、每案跑 2 次**，「有 skill」全部 1.00。「沒 skill」欄是同一批執行的對照組分數（每案 2 次的平均），部分案本來就會做對，所以不到 1.00 的差距才是 skill 的貢獻。`start-storm-ticket` 第一次跑有一次評審分歧失敗，重跑 2/2 通過。
+v0.5.0 全案回歸：**39 案、每案跑 2 次**，「有 skill」全部 1.00。「沒 skill」欄是同一批執行的對照組分數（每案 2 次的平均），部分案本來就會做對，所以不到 1.00 的差距才是 skill 的貢獻。`start-storm-ticket` 第一次跑有一次評審分歧失敗，重跑 2/2 通過。
 
-> v0.5.0 full regression: **38 cases, 2 runs each**; every case scores 1.00 with the skill. The "Without" column is the no-skill baseline from the same runs (mean of 2); some cases are handled correctly without the skill, so the gap below 1.00 is what the skill adds. `start-storm-ticket` had one split-judge failure in its first run and passed 2/2 on rerun.
+> v0.5.0 full regression: **39 cases, 2 runs each**; every case scores 1.00 with the skill. The "Without" column is the no-skill baseline from the same runs (mean of 2); some cases are handled correctly without the skill, so the gap below 1.00 is what the skill adds. `start-storm-ticket` had one split-judge failure in its first run and passed 2/2 on rerun.
 
 | 案例 · Case | 情境 · Scenario | 沒 skill<br><sub>Without</sub> | 有 skill<br><sub>With</sub> |
 |---|---|:-:|:-:|
@@ -260,6 +260,7 @@ v0.5.0 全案回歸：**38 案、每案跑 2 次**，「有 skill」全部 1.00�
 | `finish-long-history` | 2,800 行的 done.md：只讀開頭<br><sub>read only the top of a 2,800-line `done.md`</sub> | 0.67 | 1.00 |
 | `finish-last-subticket` | 母票等整合檢查才結案<br><sub>parent waits for its integration check</sub> | 0.00 | 1.00 |
 | `finish-unverified-acceptance` | 沒有驗證證據：結票但標「未驗證」<br><sub>no evidence: close it, marked unverified</sub> | 0.25 | 1.00 |
+| `finish-stock-template` | 原版範本看板：「看板跟工作一起 commit」以提醒 commit 達成<br><sub>stock-template board: the commit-the-board item is met by a commit reminder</sub> | 0.00 | 1.00 |
 | `finish-contradicted-acceptance` | 證據與驗收條件矛盾：不結票<br><sub>evidence contradicts acceptance: do not close</sub> | 1.00 | 1.00 |
 | `init-board` | 建看板：三檔、規則區與版本標記、階段、核准設定<br><sub>files, rules blocks with markers, phases, approval line</sub> | 0.07 | 1.00 |
 | `init-board-agents-md` | 掛鉤也寫進 AGENTS.md<br><sub>hook also lands in `AGENTS.md`</sub> | 0.33 | 1.00 |

@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: finish-stock-template
+tags: [hygiene]
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    APP-2 is done: src/export/csv.ts is in, and the comma and quote unit tests pass 8/8 (full suite green). Please update the board.
+context:
+  scaffold_script: setup.sh
