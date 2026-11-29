@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: finish-integration-fails
+execution:
+  max_turns: 20
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    APP-7c is done, its unit tests pass 8/8, and revoking a share in the admin view makes the link return 404 right away. I also ran the APP-7 end-to-end check: I created a can-edit link and opened it as another user, but the editor stayed read-only, so I couldn't edit. Update the board.
+context:
+  scaffold_script: setup.sh

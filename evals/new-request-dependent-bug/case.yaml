@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: new-request-dependent-bug
+execution:
+  max_turns: 15
+  allowed_tools: [Read, Edit, Write, Glob, Grep, Skill]
+  prompt: |
+    Found a bug: when a note is deleted, its tags stay in the tag filter list. The cause is clear — deleteNote never updates the tag index. It can only be fixed once APP-9's tag index lands. Put it on the board; don't fix it yet.
+context:
+  scaffold_script: setup.sh
