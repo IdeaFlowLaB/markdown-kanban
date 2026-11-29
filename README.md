@@ -179,7 +179,7 @@ npx skills update    # 更新 · update
 - 結票前逐條對照驗收：證據和某條矛盾就不算完成；沒有證據但你說完成，照結並標明「擁有者確認、未另外驗證」。
 - 不做的票標 ✖ 記進 `done.md`；舊功能壞了不改舊紀錄，另開新票。做到一半發現的新問題也另開一張票，不擴大目前的票。
 - commit 訊息帶票號（例如 `[APP-12]`）。
-- 每次改完看板跑一次 lint（重複票號、刪除線、指標行、版本標記、懸空依賴）；裝成 Claude Code plugin 時會自動跑。
+- 每次改完看板跑一次 lint（重複票號、刪除線、指標行、版本標記、懸空依賴）；裝成 Claude Code plugin 時會自動跑。自動檢查需要 Node（沒有 Node 就安靜跳過）；Windows 上還需要 Git Bash。
 - 看板上已經存在的殘留是要清掉的違規，不是可以照抄的慣例。
 
 > - **Every ticket lives in exactly one file, in full.** Moving = cutting the whole entry, never copying or striking through.
@@ -191,7 +191,7 @@ npx skills update    # 更新 · update
 > - A ticket is finished only after each acceptance item is checked: evidence against an item means not finished; no evidence but you say it is done → finished, marked "confirmed by owner, not verified".
 > - Dropped tickets go into `done.md` marked ✖; when old work breaks, a new ticket names it and the old entry stays as it is. New work found while doing a ticket gets its own ticket instead of widening the current one.
 > - Commit messages carry the ticket ID (e.g. `[APP-12]`).
-> - After every board edit, a lint script checks for duplicate IDs, strikethrough, pointer lines, version markers and dangling dependencies; as a Claude Code plugin it runs automatically.
+> - After every board edit, a lint script checks for duplicate IDs, strikethrough, pointer lines, version markers and dangling dependencies; as a Claude Code plugin it runs automatically. The automatic check needs Node (without it, it is skipped silently), plus Git Bash on Windows.
 > - Leftovers already on the board are violations to clean up, not a convention to copy.
 
 ## 進階慣例 · Advanced conventions

@@ -6,7 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/markdown-kanban/scripts/lint-board.mjs\" --hook"
+            "shell": "bash",
+            "command": "if command -v node >/dev/null 2>&1; then node \"${CLAUDE_PLUGIN_ROOT}/skills/markdown-kanban/scripts/lint-board.mjs\" --hook; fi"
           }
         ]
       }
