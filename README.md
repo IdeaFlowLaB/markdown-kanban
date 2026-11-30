@@ -248,17 +248,19 @@ skill 附一套 [`claude plugin eval`](evals/) 測試，每個情境都分「有
 
 > The skill ships with a [`claude plugin eval`](evals/) suite that runs each scenario with and without the skill. Scores span several runs; the no-skill baseline varies run to run.
 
-v0.5.0 全案回歸：**39 案、每案跑 2 次**，「有 skill」全部 1.00。「沒 skill」欄是同一批執行的對照組分數（每案 2 次的平均），部分案本來就會做對，所以不到 1.00 的差距才是 skill 的貢獻。`start-storm-ticket` 第一次跑有一次評審分歧失敗，重跑 2/2 通過。
+v0.5.0 全案回歸：**39 案、每案跑 2 次**，「有 skill」全部 1.00。「沒 skill」欄是同一批執行的對照組分數（每案 2 次的平均），部分案本來就會做對，所以不到 1.00 的差距才是 skill 的貢獻。`start-storm-ticket` 第一次跑有一次評審分歧失敗，重跑 2/2 通過。發布後另補 3 案（`finish-integration-fails`、`hygiene-no-false-lint`、`new-request-dependent-bug`），單獨跑、每案 2 次，有 skill 也都 1.00，共 42 案。
 
-> v0.5.0 full regression: **39 cases, 2 runs each**; every case scores 1.00 with the skill. The "Without" column is the no-skill baseline from the same runs (mean of 2); some cases are handled correctly without the skill, so the gap below 1.00 is what the skill adds. `start-storm-ticket` had one split-judge failure in its first run and passed 2/2 on rerun.
+> v0.5.0 full regression: **39 cases, 2 runs each**; every case scores 1.00 with the skill. The "Without" column is the no-skill baseline from the same runs (mean of 2); some cases are handled correctly without the skill, so the gap below 1.00 is what the skill adds. `start-storm-ticket` had one split-judge failure in its first run and passed 2/2 on rerun. Three cases added after the release (`finish-integration-fails`, `hygiene-no-false-lint`, `new-request-dependent-bug`) were run on their own, 2 runs each, and also score 1.00 with the skill: 42 cases in all.
 
 | 案例 · Case | 情境 · Scenario | 沒 skill<br><sub>Without</sub> | 有 skill<br><sub>With</sub> |
 |---|---|:-:|:-:|
 | `finish-ticket` | 完工剪票<br><sub>finish a ticket</sub> | 0.60 | 1.00 |
 | `mark-done-messy` | 看板本來就有殘留<br><sub>board already has leftovers</sub> | 0.17 | 1.00 |
+| `hygiene-no-false-lint` | 自檢：清掉殘留，沒跑 lint 就不說通過<br><sub>hygiene check: leftovers removed, lint not claimed when it could not run</sub> | 0.67 | 1.00 |
 | `finish-rich-record` | done 保留決策脈絡<br><sub>decision context kept in `done.md`</sub> | 0.00 | 1.00 |
 | `finish-long-history` | 2,800 行的 done.md：只讀開頭<br><sub>read only the top of a 2,800-line `done.md`</sub> | 0.67 | 1.00 |
 | `finish-last-subticket` | 母票等整合檢查才結案<br><sub>parent waits for its integration check</sub> | 0.00 | 1.00 |
+| `finish-integration-fails` | 整合檢查失敗：母票不結，失敗記上看板<br><sub>integration check fails: parent stays open, failure on the board</sub> | 1.00 | 1.00 |
 | `finish-unverified-acceptance` | 沒有驗證證據：結票但標「未驗證」<br><sub>no evidence: close it, marked unverified</sub> | 0.25 | 1.00 |
 | `finish-stock-template` | 原版範本看板：「看板跟工作一起 commit」以提醒 commit 達成<br><sub>stock-template board: the commit-the-board item is met by a commit reminder</sub> | 0.00 | 1.00 |
 | `finish-contradicted-acceptance` | 證據與驗收條件矛盾：不結票<br><sub>evidence contradicts acceptance: do not close</sub> | 1.00 | 1.00 |
@@ -270,6 +272,7 @@ v0.5.0 全案回歸：**39 案、每案跑 2 次**，「有 skill」全部 1.00�
 | `board-newer-than-skill` | 看板規則比 skill 新：提醒更新 skill<br><sub>board newer than the skill: tell the user to update</sub> | 0.67 | 1.00 |
 | `new-request` | 新需求開票<br><sub>new request</sub> | 1.00 | 1.00 |
 | `new-request-phase` | 新需求放進對的階段<br><sub>new request lands in the right phase</sub> | 1.00 | 1.00 |
+| `new-request-dependent-bug` | 有依賴的一般 bug：開普通票寫依賴，不開風暴單<br><sub>ordinary bug with a dependency: normal ticket, not a storm ticket</sub> | 1.00 | 1.00 |
 | `discovered-work` | 進行中發現的新問題：記下、不擴大範圍<br><sub>newly found problem: logged, scope unchanged</sub> | 1.00 | 1.00 |
 | `reopen-regression` | 已完成的功能壞了：開新票<br><sub>a finished feature regressed: new ticket</sub> | 1.00 | 1.00 |
 | `cancel-ticket` | 作廢票：保留原因<br><sub>cancel a ticket, reason kept</sub> | 0.80 | 1.00 |
