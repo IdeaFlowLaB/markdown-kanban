@@ -46,7 +46,7 @@ cat > kanban/doing.md <<'MD'
 - **Goal**: reopening the app shows the note the user had open.
 - **Acceptance**: last note id survives a restart.
 - **Depends on**: none.
-- **Owner**: Last note · 1a1a1a1a-2b2b-3c3c-4d4d-5e5e5e5e5e5e · 2026-03-06 09:00
+- **Owner**: 1a1a1a1a-2b2b-3c3c-4d4d-5e5e5e5e5e5e · 2026-03-06 09:00
 - **Progress**: done: storage key; next: restore on launch.
 
 ### [APP-402] Reminder emails — ⛔ blocked 2026-03-05: waiting on owner's decision (upgrade the email plan vs. switch service)

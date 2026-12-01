@@ -37,7 +37,7 @@ cat > kanban/doing.md <<'MD'
 - **Goal**: users can download their notes as CSV.
 - **Acceptance**: file opens in Excel with correct columns.
 - **Depends on**: none.
-- **Owner**: CSV export · 0b6f1c2e-7d1a-4c55-9e2f-3a8b9c0d1e2f · 2026-03-05 09:10
+- **Owner**: 0b6f1c2e-7d1a-4c55-9e2f-3a8b9c0d1e2f · 2026-03-05 09:10
 - **Touches**: src/export/
 - **Progress**: done: csv.ts skeleton; next: menu wiring in src/export/menu.ts.
 
@@ -46,7 +46,7 @@ cat > kanban/doing.md <<'MD'
 - **Acceptance**: placeholder text in src/search/box.ts is "Search notes".
 - **Depends on**: none.
 - **Size**: S
-- **Owner**: Search typo · 5e5e5e5e-aaaa-bbbb-cccc-dddddddddddd · 2026-03-05 10:02
+- **Owner**: 5e5e5e5e-aaaa-bbbb-cccc-dddddddddddd · 2026-03-05 10:02
 - **Touches**: src/search/box.ts
 MD
 cat > kanban/done.md <<'MD'

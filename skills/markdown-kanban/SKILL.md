@@ -46,7 +46,7 @@ Don't rewrite, re-summarize or reorder existing entries, and don't copy history 
 
 **Start a ticket** — follow the start ritual in the header of `doing.md`:
 
-1. **Move**: with a remote, `git pull` first (pull fails or conflicts → stop and report; uncommitted local changes alone are no reason to stop). Re-read `doing.md`; another session's ticket there (different **Owner**)? Read `references/parallel.md` first. Cut the ticket from `backlog.md` into "In progress" (replacing any placeholder); add **Owner** (`<conversation title> · $CLAUDE_CODE_SESSION_ID · start time`, as far as you can get them — see `references/parallel.md`) and **Touches**.
+1. **Move**: with a remote, `git pull` first (pull fails or conflicts → stop and report; uncommitted local changes alone are no reason to stop). Re-read `doing.md`; another session's ticket there (different **Owner**)? Read `references/parallel.md` first. Cut the ticket from `backlog.md` into "In progress" (replacing any placeholder); add **Owner** (`$CLAUDE_CODE_SESSION_ID · start time`, as far as you can get them — see `references/parallel.md`) and **Touches**.
 2. **Verify** the current code/data against the ticket. Mismatch → stop and report.
 3. **Plan**.
 4. **Approve**: read the **Approval before coding** setting in `doing.md` (default `medium, large, storm`). If it covers this ticket, reply with what you verified, the plan, and an explicit question asking the user to approve it — then **stop**; write no code until they do. When they approve, record it in **Approved**.
@@ -72,7 +72,7 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 
 ## Hygiene check (after every board edit)
 
-If Node is available, run `node <this skill's folder>/scripts/lint-board.mjs` (as a Claude Code plugin it runs automatically after each board edit) and fix every error it reports. Then check:
+If the lint hook is installed, it checks the board after each edit; fix every error it reports. Without the hook, these rules apply just the same: do the checks below yourself, and never say a lint ran when none did. Check:
 
 - [ ] No strikethrough (`~~`), ✅-in-place, or "moved to done.md" pointer lines anywhere
 - [ ] `doing.md` holds only tickets truly in progress (or the placeholder); `backlog.md` only unstarted ones

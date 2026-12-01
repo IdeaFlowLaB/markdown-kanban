@@ -43,7 +43,7 @@ cat > kanban/doing.md <<'MD'
 - **Goal**: users can download their notes as CSV.
 - **Acceptance**: file opens in Excel with correct columns.
 - **Depends on**: none.
-- **Owner**: CSV export · 0b6f1c2e-7d1a-4c55-9e2f-3a8b9c0d1e2f · 2026-03-05 09:10
+- **Owner**: 0b6f1c2e-7d1a-4c55-9e2f-3a8b9c0d1e2f · 2026-03-05 09:10
 - **Touches**: src/export/
 - **Progress**: done: csv.ts skeleton; next: menu wiring in src/export/menu.ts.
 MD

@@ -8,6 +8,7 @@ This repo is a Claude Code plugin **and** its own marketplace (`.claude-plugin/m
 - `skills/markdown-kanban/templates/{en,zh-TW}/` — files copied into a user's project on "set up a kanban board".
 - `skills/markdown-kanban/scripts/lint-board.mjs` — board linter (shipped with the skill); `hooks/hooks.json` runs it after board edits.
 - `tests/` — `node --test tests/*.test.mjs` (lint unit tests, rules-version consistency, manifest versions match, every path the skill mentions exists). Not part of the skill folder (plugin installs copy the whole repo; `npx skills` installs only `skills/markdown-kanban/`).
+- `scripts/build-directory.mjs` — builds the `directory` branch (text-only package for the Claude plugin directory: no hooks, scripts, tests, evals or CLAUDE.md) from committed `main`; its README is `scripts/directory-README.md`. Never edit the `directory` branch by hand — change `main`, commit, rebuild, then `claude plugin validate --strict .` on a checkout of it. Skill text must stay directory-safe: no reading files outside the project, no `npx` commands, lint/hook mentions phrased as "if the lint hook is installed" (a test checks the first two).
 - `evals/<case>/` — `claude plugin eval` cases: `case.yaml` (prompt + `scaffold_script`), `setup.sh` (fixture), `graders/*.md`. `node evals/summarize.mjs` prints the newest run.
 
 ## Commands

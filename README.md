@@ -234,11 +234,11 @@ npx skills update    # 更新 · update
 
 ### 同時開兩個 AI 視窗 · Two AI sessions at once
 
-每張進行中的票都記下**負責**（對話名稱 · session ID · 開工時間）和**影響範圍**（會改到的檔案或區塊）。另一個視窗要開工時會先重讀 `doing.md`：影響範圍和別的 session 的票重疊，就停下來告訴你是哪張票、哪個 session，讓你選擇等它做完，或改到另一個 git worktree 做。不重疊就照常開工。每個 session 只改自己的票、只 commit 自己改過的檔案。要回到某張票的對話，用 `claude --resume <session ID>`。
+每張進行中的票都記下**負責**（session ID · 開工時間）和**影響範圍**（會改到的檔案或區塊）。另一個視窗要開工時會先重讀 `doing.md`：影響範圍和別的 session 的票重疊，就停下來告訴你是哪張票、哪個 session，讓你選擇等它做完，或改到另一個 git worktree 做。不重疊就照常開工。每個 session 只改自己的票、只 commit 自己改過的檔案。要回到某張票的對話，用 `claude --resume <session ID>`。
 
 要同時改同一區的程式碼，建議每個視窗各開一個 git worktree。
 
-> Every in-progress ticket records its **Owner** (conversation title · session ID · start time) and **Touches** (the files or areas it will change). A second window that starts a ticket re-reads `doing.md` first: if its Touches overlap another session's ticket, it stops and tells you which ticket and session, and offers to wait for it to finish or to work in a separate git worktree. No overlap → it starts normally. Each session edits only its own ticket and commits only the files it changed. To return to a ticket's conversation, run `claude --resume <session ID>`.
+> Every in-progress ticket records its **Owner** (session ID · start time) and **Touches** (the files or areas it will change). A second window that starts a ticket re-reads `doing.md` first: if its Touches overlap another session's ticket, it stops and tells you which ticket and session, and offers to wait for it to finish or to work in a separate git worktree. No overlap → it starts normally. Each session edits only its own ticket and commits only the files it changed. To return to a ticket's conversation, run `claude --resume <session ID>`.
 >
 > To change the same area of code in parallel, give each window its own git worktree.
 

@@ -25,3 +25,14 @@ test('every skill-relative path the skill mentions exists', () => {
   }
   assert.deepEqual(missing, []);
 });
+
+test('skill text stays directory-safe (no transcript reads, no npx commands)', () => {
+  const docs = ['SKILL.md', ...readdirSync(new URL('references/', skill)).map(f => `references/${f}`)];
+  const banned = [/\.claude\/projects/, /\.jsonl\b/, /aiTitle|customTitle/, /\bnpx\b/];
+  const hits = [];
+  for (const doc of docs) {
+    const text = read(skill, doc);
+    for (const re of banned) if (re.test(text)) hits.push(`${doc}: ${re}`);
+  }
+  assert.deepEqual(hits, []);
+});

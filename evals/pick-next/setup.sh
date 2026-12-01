@@ -64,7 +64,7 @@ cat > kanban/doing.md <<'MD'
 - **Goal**: users can tag notes.
 - **Acceptance**: tags persist after reload.
 - **Depends on**: none.
-- **Owner**: Tags · 9f9f9f9f-0000-1111-2222-333333333333 · 2026-03-05 08:30
+- **Owner**: 9f9f9f9f-0000-1111-2222-333333333333 · 2026-03-05 08:30
 - **Touches**: src/note.ts, src/tags.ts
 MD
 cat > kanban/done.md <<'MD'

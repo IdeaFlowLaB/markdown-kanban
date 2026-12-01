@@ -36,7 +36,7 @@ cat > kanban/doing.md <<'MD'
 - **Goal**: users can add tags to a note and filter the list by tag.
 - **Acceptance**: tags persist after reload; filtering by a tag shows only matching notes.
 - **Depends on**: none.
-- **Owner**: Tags work · 2026-03-10 09:00
+- **Owner**: 2026-03-10 09:00
 - **Touches**: src/note.ts, src/tags.ts
 MD
 cat > kanban/done.md <<'MD'

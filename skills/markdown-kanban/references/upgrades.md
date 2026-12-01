@@ -32,7 +32,7 @@ The upgrade shows up in `git diff` and is committed with the work, so it can be 
 
 ## Board newer than this skill
 
-A marker higher than the current version means a newer copy of this skill upgraded the board (usually on another machine). Don't edit its Rules; follow them for this session. Tell the user to update the skill: as a Claude Code plugin, `/plugin marketplace update markdown-kanban`, then `/plugin update markdown-kanban@markdown-kanban`, then restart Claude Code; installed with `npx skills`, run `npx skills update`.
+A marker higher than the current version means a newer copy of this skill upgraded the board (usually on another machine). Don't edit its Rules; follow them for this session. Tell the user to update the markdown-kanban skill the same way they installed it (for example through their agent's plugin manager), then restart the agent.
 
 ## New board in another language
 

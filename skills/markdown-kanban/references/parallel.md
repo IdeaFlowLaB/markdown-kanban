@@ -4,14 +4,11 @@ Read this when you write **Owner** on a ticket you start (the format is below), 
 
 ## Owner
 
-Write **Owner** as `<conversation title> · <session id> · YYYY-MM-DD HH:MM`, leaving out what you cannot get:
+Write **Owner** as `<session id> · YYYY-MM-DD HH:MM`, leaving out what you cannot get:
 
 - Session id (Claude Code): `echo "$CLAUDE_CODE_SESSION_ID"` (Bash) or `$env:CLAUDE_CODE_SESSION_ID` (PowerShell).
-- Conversation title (Claude Code): the last `customTitle` in the session's transcript, else the last `aiTitle`:
-  `f=$(ls ~/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl 2>/dev/null | head -1); t=$(grep -o '"customTitle":"[^"]*"' "$f" | tail -1); [ -z "$t" ] && t=$(grep -o '"aiTitle":"[^"]*"' "$f" | tail -1); echo "$t" | sed 's/^"[a-zA-Z]*":"//; s/"$//'`
-  Never Read the transcript file itself — it is large. This format is internal to Claude Code and may change; skip the title if the command finds nothing.
 - Other agents: the start time alone.
-- Keep the title short, and leave it out if it could reveal something private — the board is usually committed.
+- Taking over a ticket: your Owner replaces the old one entirely, even if yours is only a time; don't carry the previous session id anywhere on the ticket.
 - A ticket with no **Owner** (older boards) counts as unknown: ask only if its Touches overlap yours.
 
 The session id also lets the user reopen that conversation later with `claude --resume <id>`.
