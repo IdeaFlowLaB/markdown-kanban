@@ -16,8 +16,11 @@ import { fileURLToPath } from 'node:url';
 
 export const BRANCH = 'directory';
 const SKILL = 'skills/markdown-kanban/';
-const COPY = ['.claude-plugin/icon.png', 'LICENSE', 'docs/demo-zh.gif', 'docs/demo-en.gif'];
+// The demo GIFs stay on GitHub (linked from the README): the directory's scanner misreads their
+// compressed bytes as a download-and-run command. The icon is a re-encoded 256px copy for the same reason.
+const COPY = ['LICENSE'];
 const README_SRC = 'scripts/directory-README.md';
+const ICON_SRC = 'scripts/directory-icon.png';
 const ALLOWED_EXT = new Set(['', '.md', '.txt', '.json', '.yaml', '.yml', '.png', '.gif', '.jpg', '.jpeg', '.svg', '.webp']);
 
 // Which committed paths go to the directory branch unchanged.
@@ -55,7 +58,7 @@ function main() {
     return { mode, sha, path };
   });
   const byPath = new Map(entries.map(e => [e.path, e]));
-  for (const p of [...COPY, '.claude-plugin/plugin.json', README_SRC, `${SKILL}SKILL.md`]) {
+  for (const p of [...COPY, '.claude-plugin/plugin.json', README_SRC, ICON_SRC, `${SKILL}SKILL.md`]) {
     if (!byPath.has(p)) throw new Error(`${from} has no ${p}`);
   }
 
@@ -65,9 +68,10 @@ function main() {
   if (!dryRun) {
     out.push({ mode: '100644', sha: blob(directoryManifest(manifest)), path: '.claude-plugin/plugin.json' });
     out.push({ mode: '100644', sha: byPath.get(README_SRC).sha, path: 'README.md' });
+    out.push({ mode: '100644', sha: byPath.get(ICON_SRC).sha, path: '.claude-plugin/icon.png' });
   } else {
     directoryManifest(manifest); // still fail fast on a bad description
-    out.push({ path: '.claude-plugin/plugin.json' }, { path: 'README.md' });
+    out.push({ path: '.claude-plugin/plugin.json' }, { path: 'README.md' }, { path: '.claude-plugin/icon.png' });
   }
   out.sort((a, b) => (a.path < b.path ? -1 : 1));
 

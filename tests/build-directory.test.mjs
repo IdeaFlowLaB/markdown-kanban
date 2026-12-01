@@ -13,9 +13,9 @@ const repoFiles = [
   'tests/lint-board.test.mjs',
 ];
 
-test('directory package keeps only the skill text, icon, license and GIFs', () => {
+test('directory package keeps only the skill text and license (icon and README come from scripts/)', () => {
   assert.deepEqual(selectFiles(repoFiles), [
-    '.claude-plugin/icon.png', 'LICENSE', 'docs/demo-en.gif', 'docs/demo-zh.gif',
+    'LICENSE',
     'skills/markdown-kanban/SKILL.md', 'skills/markdown-kanban/references/parallel.md',
     'skills/markdown-kanban/templates/en/doing.md',
   ]);
