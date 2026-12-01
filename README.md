@@ -33,9 +33,9 @@ kanban/
 
 > The board is three files in your repo, committed together with the work they describe. This skill adds the hygiene rules that keep it honest: left alone, agents (and people) drift — tickets get struck through instead of moved, "✅ moved to done.md" notes pile up, started tickets stay in the backlog, and the next session copies the mess as if it were the convention.
 
-這個版本只有 skill 本身（Markdown 指令與範本），不含任何腳本或 hook。想要每次改完看板自動檢查的 lint hook，請看 GitHub 上的完整版：[IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban)。**兩個版本請擇一安裝，不要同時裝**，否則同一個 skill 會載入兩份。
+這個版本只有 skill 本身（Markdown 指令與範本），不含任何腳本或 hook。想要每次改完看板自動檢查的 lint hook，請看 GitHub 上的完整版：[IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban)。**兩個版本請擇一安裝，不要同時裝**，否則同一個 skill 會載入兩份。SKILL.md 有一句條件式：只有當 skill 資料夾裡存在 `scripts/lint-board.mjs` 時，才會請 Claude 用 Node 執行它。這個版本沒有這個檔案，所以這句不會觸發；這個版本本身不會執行任何程式。
 
-> This package contains only the skill itself (Markdown instructions and templates) — no scripts and no hooks. For the full version with a lint hook that checks the board after every edit, see [IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban) on GitHub. **Install one version or the other, never both** — otherwise the same skill is loaded twice.
+> This package contains only the skill itself (Markdown instructions and templates) — no scripts and no hooks. For the full version with a lint hook that checks the board after every edit, see [IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban) on GitHub. **Install one version or the other, never both** — otherwise the same skill is loaded twice. SKILL.md has one conditional sentence: only when `scripts/lint-board.mjs` exists in the skill's folder does it ask Claude to run it with Node. This version has no such file, so that sentence never applies; this version runs no code of its own.
 
 ## 使用 · Use
 
