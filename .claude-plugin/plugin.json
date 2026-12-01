@@ -1,12 +1,14 @@
 {
   "name": "markdown-kanban",
-  "description": "A three-file Markdown kanban (backlog / doing / done) that lives in your repo and is versioned with your work, with phases, ticket splitting with integration checks, storm tickets for unclear work, a start ritual with an editable approval policy, context-saving reading rules, parallel sessions, auto-upgrading board rules, and hygiene rules that keep the board honest.",
+  "description": "A Markdown kanban (backlog / doing / done) that lives in your repo, so every Claude session picks up where the last one left off, and keeps the board from drifting.",
   "version": "0.5.0",
   "author": {
     "name": "IdeaFlowLaB"
   },
   "homepage": "https://github.com/IdeaFlowLaB/markdown-kanban",
   "repository": "https://github.com/IdeaFlowLaB/markdown-kanban",
+  "documentationUrl": "https://github.com/IdeaFlowLaB/markdown-kanban#readme",
+  "supportUrl": "https://github.com/IdeaFlowLaB/markdown-kanban/issues",
   "license": "MIT",
   "keywords": [
     "kanban",
