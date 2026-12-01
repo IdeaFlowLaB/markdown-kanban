@@ -11,16 +11,9 @@
 
 <br>
 
-<p align="center"><img src="docs/demo-zh.gif" width="960" alt="Claude Code 建看板、開兩張票、中型票開工後停下等核准、小票直接修完剪到 done.md"></p>
+▶ [示範影片（GIF）：Claude Code 建看板、開兩張票、中型票開工後停下等核准、小票直接修完剪到 done.md](https://github.com/IdeaFlowLaB/markdown-kanban/blob/main/docs/demo-zh.gif)（真實 session 重播，回覆有刪節）
 
-<p align="center"><sub>真實 session 重播（回覆有刪節）</sub></p>
-
-<details>
-<summary><b>English demo</b></summary>
-<br>
-<p align="center"><img src="docs/demo-en.gif" width="960" alt="Claude Code sets up the board, adds two tickets, starts a medium ticket and waits for approval, then fixes a small one and moves it to done.md"></p>
-<p align="center"><sub>Replay of a real session (responses trimmed)</sub></p>
-</details>
+> ▶ [Demo (GIF): Claude Code sets up the board, adds two tickets, starts a medium ticket and waits for approval, then fixes a small one and moves it to done.md](https://github.com/IdeaFlowLaB/markdown-kanban/blob/main/docs/demo-en.gif) (replay of a real session, responses trimmed)
 
 ```
 kanban/
