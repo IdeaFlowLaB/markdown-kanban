@@ -72,7 +72,7 @@ Sizing: **small** = one obvious change, a few lines, no design choice, no data/A
 
 ## Hygiene check (after every board edit)
 
-If the lint hook is installed, it checks the board after each edit; fix every error it reports. Without the hook, these rules apply just the same: do the checks below yourself, and never say a lint ran when none did. Check:
+If the lint hook is installed, it checks the board after each edit; fix every error it reports. Without the hook, these rules apply just the same: do the checks below yourself, and never say a lint ran when none did. If this skill's folder has `scripts/lint-board.mjs` and you can run Node, run it once after finishing a ticket and fix every error it reports; if not, the checks below are the whole check. Check:
 
 - [ ] No strikethrough (`~~`), ✅-in-place, or "moved to done.md" pointer lines anywhere
 - [ ] `doing.md` holds only tickets truly in progress (or the placeholder); `backlog.md` only unstarted ones

@@ -33,9 +33,9 @@ kanban/
 
 > The board is three files in your repo, committed together with the work they describe. This skill adds the hygiene rules that keep it honest: left alone, agents (and people) drift — tickets get struck through instead of moved, "✅ moved to done.md" notes pile up, started tickets stay in the backlog, and the next session copies the mess as if it were the convention.
 
-這個版本只有 skill 本身（Markdown 指令與範本），不含任何腳本或 hook。
+這個版本只有 skill 本身（Markdown 指令與範本），不含任何腳本或 hook。想要每次改完看板自動檢查的 lint hook，請看 GitHub 上的完整版：[IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban)。**兩個版本請擇一安裝，不要同時裝**，否則同一個 skill 會載入兩份。
 
-> This package contains only the skill itself (Markdown instructions and templates) — no scripts and no hooks.
+> This package contains only the skill itself (Markdown instructions and templates) — no scripts and no hooks. For the full version with a lint hook that checks the board after every edit, see [IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban) on GitHub. **Install one version or the other, never both** — otherwise the same skill is loaded twice.
 
 ## 使用 · Use
 
