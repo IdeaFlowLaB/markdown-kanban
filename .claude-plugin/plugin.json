@@ -6,9 +6,6 @@
     "name": "IdeaFlowLaB"
   },
   "homepage": "https://github.com/IdeaFlowLaB/markdown-kanban",
-  "repository": "https://github.com/IdeaFlowLaB/markdown-kanban",
-  "documentationUrl": "https://github.com/IdeaFlowLaB/markdown-kanban#readme",
-  "supportUrl": "https://github.com/IdeaFlowLaB/markdown-kanban/issues",
   "license": "MIT",
   "keywords": [
     "kanban",

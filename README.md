@@ -4,8 +4,8 @@
 
 # markdown-kanban
 
-**給 coding agent 用的看板：三個 Markdown 檔，跟著程式碼一起進版。**<br>
-<sub>A kanban board for coding agents — three Markdown files, versioned with your code.</sub>
+**給 Claude 用的看板：三個 Markdown 檔，跟著程式碼一起進版。**<br>
+<sub>A kanban board for Claude — three Markdown files, versioned with your code.</sub>
 
 </div>
 
@@ -22,13 +22,13 @@ kanban/
 └── done.md      完工紀錄，新的在最上面       · finished work, newest first
 ```
 
-看板本身就是 repo 裡的三個檔，跟它描述的工作在同一個 commit 進版。這個 skill 附上讓看板保持誠實的衛生規則：不管的話，agent（和人）都會讓看板慢慢走樣，完工的票被劃刪除線而不是移走、「✅ 已移入 done.md」的註記越積越多、開工的票還留在 backlog，下一個 session 還會把這些殘留當成慣例照抄。
+看板本身就是 repo 裡的三個檔，跟它描述的工作在同一個 commit 進版。這個 skill 附上讓看板保持誠實的衛生規則：不管的話，AI（和人）都會讓看板慢慢走樣，完工的票被劃刪除線而不是移走、「✅ 已移入 done.md」的註記越積越多、開工的票還留在 backlog，下一個 session 還會把這些殘留當成慣例照抄。
 
-> The board is three files in your repo, committed together with the work they describe. This skill adds the hygiene rules that keep it honest: left alone, agents (and people) drift — tickets get struck through instead of moved, "✅ moved to done.md" notes pile up, started tickets stay in the backlog, and the next session copies the mess as if it were the convention.
+> The board is three files in your repo, committed together with the work they describe. This skill adds the hygiene rules that keep it honest: left alone, AI sessions (and people) drift — tickets get struck through instead of moved, "✅ moved to done.md" notes pile up, started tickets stay in the backlog, and the next session copies the mess as if it were the convention.
 
-這個版本只有 skill 本身（Markdown 指令與範本），不含任何腳本或 hook。想要每次改完看板自動檢查的 lint hook，請看 GitHub 上的完整版：[IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban)。**兩個版本請擇一安裝，不要同時裝**，否則同一個 skill 會載入兩份。SKILL.md 有一句條件式：只有當 skill 資料夾裡存在 `scripts/lint-board.mjs` 時，才會請 Claude 用 Node 執行它。這個版本沒有這個檔案，所以這句不會觸發；這個版本本身不會執行任何程式。
+這個版本只有 skill 本身（Markdown 指令與範本），不含也不執行任何程式。GitHub 上另有一個附自動檢查的完整版：[IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban)。**兩個版本請擇一安裝，不要同時裝**，否則同一個 skill 會載入兩份。
 
-> This package contains only the skill itself (Markdown instructions and templates) — no scripts and no hooks. For the full version with a lint hook that checks the board after every edit, see [IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban) on GitHub. **Install one version or the other, never both** — otherwise the same skill is loaded twice. SKILL.md has one conditional sentence: only when `scripts/lint-board.mjs` exists in the skill's folder does it ask Claude to run it with Node. This version has no such file, so that sentence never applies; this version runs no code of its own.
+> This package contains only the skill itself (Markdown instructions and templates); it contains and runs no code. A full version with an automated board check is on GitHub: [IdeaFlowLaB/markdown-kanban](https://github.com/IdeaFlowLaB/markdown-kanban). **Install one version or the other, never both** — otherwise the same skill is loaded twice.
 
 ## 使用 · Use
 
@@ -36,9 +36,9 @@ kanban/
 
 > Once installed, say "**Set up a kanban board for this project.**" in any project.
 
-會建好 `kanban/` 三個檔，並在 agent 的指令檔加一小段看板掛鉤：Claude Code 是 `CLAUDE.md`，Codex、Cursor 等是 `AGENTS.md`，兩個都有就兩個都加。之後每個 session 開工前都會先讀 `doing.md`。
+會建好 `kanban/` 三個檔，並在專案的 `CLAUDE.md` 加一小段看板說明，之後每個 session 開工前都會先讀 `doing.md`。這段內容、怎麼移除，見下方〈會改動你專案裡的哪些檔案〉。
 
-> This creates the three files in `kanban/` and appends a short Kanban section to your agent instruction file — `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex, Cursor and others (both, if both exist) — so every future session reads `doing.md` first.
+> This creates the three files in `kanban/` and appends a short Kanban section to your project's `CLAUDE.md`, so every future session reads `doing.md` first. What that section says and how to remove it: see *What it changes in your project* below.
 
 內建繁體中文與英文兩套範本：用繁中建看板會直接複製繁中範本，其他語言用英文範本（必要時翻譯）。
 
@@ -65,11 +65,25 @@ kanban/
 
 > The board's language follows your project — write tickets in any language.
 
+## 會改動你專案裡的哪些檔案 · What it changes in your project
+
+只在你要求「建一個看板」時，才會寫入以下檔案，而且都在你的專案資料夾裡；不讀寫專案以外的檔案，不連網路，不執行程式。
+
+> It writes the files below only when you ask it to set up a board, and only inside your project folder. It reads and writes nothing outside the project, makes no network requests, and runs no code.
+
+- **`kanban/backlog.md`、`kanban/doing.md`、`kanban/done.md`**：新建的看板檔。· New board files.
+- **`CLAUDE.md`（專案根目錄）**：在檔尾加一段以 `<!-- markdown-kanban rules: 1 zh-TW -->` 開頭、`<!-- /markdown-kanban rules -->` 結尾的區塊（短短幾行），內容是「開工前先讀 `kanban/doing.md`、看板的改動跟著工作一起 commit」這類看板規則。這是為了讓之後每個 session——包括沒裝這個 skill 的同事——都會先看看板。既有內容一律不改；已經有看板區塊就不再加；沒有 `CLAUDE.md` 才新建。加完會告訴你。
+  > **`CLAUDE.md` (repository root)**: appends one short block between `<!-- markdown-kanban rules: 1 en -->` and `<!-- /markdown-kanban rules -->`, holding board rules such as "read `kanban/doing.md` before starting work" and "commit board changes with the work". It is there so every later session — including teammates who don't have this skill — checks the board first. Existing content is never changed; a file that already has the block is skipped; `CLAUDE.md` is created only if missing. You are told when it is added.
+
+**移除**：刪掉 `CLAUDE.md` 裡那兩個標記之間的區塊（含標記），再刪掉 `kanban/` 資料夾即可。之後更新 skill 時，只會替換那兩個標記之間的內容，標記外面的東西一律不動。所有改動都會出現在 `git diff`，可以檢視、也可以還原。
+
+> **To remove it**: delete the block between the two markers in `CLAUDE.md` (markers included) and the `kanban/` folder. Later skill updates replace only what is between the markers and never touch anything outside them. Every change shows up in `git diff`, where you can review or revert it.
+
 ## 看板長什麼樣子 · What the board looks like
 
-每個看板檔最上方都帶著自己的規則，不管是人，還是沒載入這個 skill 的 agent，打開就看得懂。標頭分兩區：⚙️ **設定**（在 `doing.md`，由你修改）和 📘 **規則**（這個 skill 的流程，附版本標記，skill 更新時自動升級，不會動到你的設定）。
+每個看板檔最上方都帶著自己的規則，不管是人，還是沒載入這個 skill 的 Claude session，打開就看得懂。標頭分兩區：⚙️ **設定**（在 `doing.md`，由你修改）和 📘 **規則**（這個 skill 的流程，附版本標記，skill 更新時自動升級，不會動到你的設定）。
 
-> Every board file starts with its own rules, so anyone who opens it — a person, or an agent that never loaded this skill — sees how the board works. The header has two parts: ⚙️ **Settings** (in `doing.md`, yours to edit) and 📘 **Rules** (this skill's procedure, with a version marker; upgraded automatically when the skill updates, without touching your settings).
+> Every board file starts with its own rules, so anyone who opens it — a person, or a Claude session that never loaded this skill — sees how the board works. The header has two parts: ⚙️ **Settings** (in `doing.md`, yours to edit) and 📘 **Rules** (this skill's procedure, with a version marker; upgraded automatically when the skill updates, without touching your settings).
 
 ### `backlog.md`
 
@@ -97,9 +111,9 @@ kanban/
 
 ### `done.md`
 
-新的放最上面，一張票一條：**成果／原因／決定／過程／驗證**。歷史全部保留，但 agent 只讀開頭和最新幾筆，其餘用票號搜尋，歷史再長也不會吃光 context。
+新的放最上面，一張票一條：**成果／原因／決定／過程／驗證**。歷史全部保留，但 Claude 只讀開頭和最新幾筆，其餘用票號搜尋，歷史再長也不會吃光 context。
 
-> Newest first, one entry per ticket: **Shape / Why / Decisions / Log / Verification**. It keeps everything, but agents read only its header and newest entries and search the rest by ticket ID, so a long history does not eat the context window.
+> Newest first, one entry per ticket: **Shape / Why / Decisions / Log / Verification**. It keeps everything, but Claude reads only its header and newest entries and search the rest by ticket ID, so a long history does not eat the context window.
 
 ## 一頁看完規則 · Rules in one screen
 
@@ -135,9 +149,15 @@ kanban/
 
 ## 更新 · Update
 
-依你的安裝方式更新 skill，更新後重開 agent。看板的 📘 規則區會自動升級成新版，你的 ⚙️ 設定不會被動到；如果看板比你裝的 skill 還新（例如在別台電腦升級過），agent 會照看板上的規則做，並提醒你更新。
+依你的安裝方式更新 skill，更新後開一個新的 session。看板的 📘 規則區會自動升級成新版，你的 ⚙️ 設定不會被動到；如果看板比你裝的 skill 還新（例如在別台電腦升級過），Claude 會照看板上的規則做，並提醒你更新。
 
-> Update the skill the same way you installed it, then restart your agent. Each board's 📘 Rules block is upgraded automatically and your ⚙️ Settings are left alone; if a board is newer than the installed skill (upgraded on another machine), the agent follows the board's rules and reminds you to update.
+> Update the skill the same way you installed it, then start a new session. Each board's 📘 Rules block is upgraded automatically and your ⚙️ Settings are left alone; if a board is newer than the installed skill (upgraded on another machine), Claude follows the board's rules and reminds you to update.
+
+## 回報問題 · Issues
+
+問題或建議請開在 GitHub Issues：https://github.com/IdeaFlowLaB/markdown-kanban/issues
+
+> Questions and bug reports: https://github.com/IdeaFlowLaB/markdown-kanban/issues
 
 ## 授權 · License
 

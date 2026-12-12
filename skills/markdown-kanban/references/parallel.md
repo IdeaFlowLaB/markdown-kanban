@@ -6,12 +6,9 @@ Read this when you write **Owner** on a ticket you start (the format is below), 
 
 Write **Owner** as `<session id> · YYYY-MM-DD HH:MM`, leaving out what you cannot get:
 
-- Session id (Claude Code): `echo "$CLAUDE_CODE_SESSION_ID"` (Bash) or `$env:CLAUDE_CODE_SESSION_ID` (PowerShell).
-- Other agents: the start time alone.
+- Session id: this session's id, if you can read it; otherwise the start time alone.
 - Taking over a ticket: your Owner replaces the old one entirely, even if yours is only a time; don't carry the previous session id anywhere on the ticket.
 - A ticket with no **Owner** (older boards) counts as unknown: ask only if its Touches overlap yours.
-
-The session id also lets the user reopen that conversation later with `claude --resume <id>`.
 
 ## Before you start
 
