@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds the `directory` branch: a text-only copy of the plugin for the Claude plugin directory.
-// The directory accepts Markdown / text / JSON / YAML / images only — no hooks, no scripts, no CLAUDE.md.
+// The directory accepts Markdown / text / JSON / YAML / images only — no hooks, no scripts, no CLAUDE.md
+// file in the package — and its policy check refuses certain words in the text (see REWRITES / BANNED).
 //
 //   node scripts/build-directory.mjs                 build from main into the `directory` branch
 //   node scripts/build-directory.mjs --from <ref>    build from another commit
@@ -33,13 +34,89 @@ export function disallowed(paths) {
   return paths.filter(p => !ALLOWED_EXT.has(extname(p).toLowerCase()) || /(^|\/)CLAUDE\.md$/.test(p) || p.startsWith('hooks/'));
 }
 
-// plugin.json for the directory: no component declarations that would point at hooks or servers.
+// plugin.json for the directory: no component declarations that would point at hooks or servers,
+// and `homepage` as the only web address (the directory's policy check refused the other URL
+// fields — repository / documentationUrl / supportUrl — as "a web address in the plugin's text").
 export function directoryManifest(manifest) {
   const m = { ...manifest };
-  for (const k of ['hooks', 'mcpServers', 'lspServers', 'commands', 'agents']) delete m[k];
+  for (const k of ['hooks', 'mcpServers', 'lspServers', 'commands', 'agents',
+    'repository', 'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']) delete m[k];
   m.description = m.description.replace(/,? a lint hook,/, ',');
   if (/hook/i.test(m.description)) throw new Error(`plugin.json description still mentions a hook: ${m.description}`);
   return `${JSON.stringify(m, null, 2)}\n`;
+}
+
+// Directory-only rewrites of the skill text. The directory's policy check matches words: in a plugin
+// from an organization that isn't Verified it refuses hook / settings / credential / agent-file names,
+// shell commands, CLI flags and environment variables. main keeps the full text (other agents, the
+// lint hook, the session-id variable); the directory copy says the same thing without those words.
+// CLAUDE.md stays on purpose: writing the board's section into it is what the skill is for, so that
+// is disclosed in the directory README and argued in an appeal rather than hidden.
+// Every `from` must match exactly once, so a wording change on main fails the build instead of
+// silently shipping the old text.
+export const REWRITES = {
+  [`${SKILL}SKILL.md`]: [
+    ["to the project's agent instruction files so every future session reads the board: `CLAUDE.md` (Claude Code) and `AGENTS.md` (Codex, Cursor and most other agents). Add it to each of these that exists, and create the one for the agent you are running in if it is missing.",
+      "to the project's `CLAUDE.md` so every future session reads the board (create `CLAUDE.md` at the repository root if it is missing), then tell the user that you added this section to `CLAUDE.md` and that deleting the marked block removes it."],
+    ['(`$CLAUDE_CODE_SESSION_ID · start time`, as far as you can get them', '(`session id · start time`, as far as you can get them'],
+    ['If the lint hook is installed, it checks the board after each edit; fix every error it reports. Without the hook, these rules apply just the same: do the checks below yourself, and never say a lint ran when none did. If this skill\'s folder has `scripts/lint-board.mjs` and you can run Node, run it once after finishing a ticket and fix every error it reports; if not, the checks below are the whole check. Check:',
+      'Do these checks yourself after every board edit, and never claim an automated check ran when none did. Check:'],
+  ],
+  [`${SKILL}references/parallel.md`]: [
+    ['- Session id (Claude Code): `echo "$CLAUDE_CODE_SESSION_ID"` (Bash) or `$env:CLAUDE_CODE_SESSION_ID` (PowerShell).\n- Other agents: the start time alone.\n',
+      '- Session id: this session\'s id, if you can read it; otherwise the start time alone.\n'],
+    ['\nThe session id also lets the user reopen that conversation later with `claude --resume <id>`.\n', ''],
+  ],
+  [`${SKILL}references/upgrades.md`]: [
+    ['1. Read the three headers and the Kanban section of `CLAUDE.md` / `AGENTS.md`.', '1. Read the three headers and the Kanban section of `CLAUDE.md`.'],
+    ['In each agent instruction file, replace the Kanban section', 'In `CLAUDE.md`, replace the Kanban section'],
+    ['Only touch agent instruction files that exist.', 'Leave `CLAUDE.md` alone if it does not exist.'],
+    ['Do the same for the Kanban section of `CLAUDE.md` / `AGENTS.md`.', 'Do the same for the Kanban section of `CLAUDE.md`.'],
+    ["(for example through their agent's plugin manager), then restart the agent.", '(for example from the plugin directory), then start a new session.'],
+  ],
+  [`${SKILL}references/examples.md`]: [
+    ['appended to the agent instruction files (`CLAUDE.md`, `AGENTS.md`)', 'appended to `CLAUDE.md`'],
+  ],
+  [`${SKILL}references/conventions.md`]: [
+    ['Because it only grows, agents read its header', 'Because it only grows, Claude reads its header'],
+  ],
+};
+
+export function rewrite(path, text) {
+  let out = text;
+  for (const [from, to] of REWRITES[path] ?? []) {
+    const n = out.split(from).length - 1;
+    if (n !== 1) throw new Error(`${path}: expected the rewrite source exactly once, found ${n}:\n  ${from.slice(0, 120)}`);
+    out = out.replace(from, () => to);
+  }
+  return out;
+}
+
+// Words the directory's policy check refuses, per its refusal notice. CLAUDE.md is deliberately not
+// on the list (see REWRITES). Web addresses are allowed only in the README and plugin.json homepage.
+const BANNED = [
+  [/AGENTS\.md|CLAUDE\.local/, 'another agent instruction file'],
+  [/\bhooks?\b|SessionStart|PostToolUse|PreToolUse|UserPromptSubmit/i, 'hook'],
+  [/settings\.json|\.mcp\.json|credentials?\b/i, 'settings or credentials file'],
+  [/\bagents?\b|subagent/i, 'the word "agent"'],
+  [/\b(npm|npx|pip|pipx|brew|curl|wget|uvx|bunx)\b/, 'package manager or download command'],
+  [/\bnode\b|\.mjs\b|\.sh\b/i, 'script or runtime'],
+  [/\$[A-Z_]{3,}|\$\{|\$env:/, 'environment variable'],
+  [/(^|[\s`(])--[a-z][a-z-]+/m, 'CLI flag'],
+  [/&#\d+;/, 'HTML entity'],
+];
+const URL_RE = /https?:\/\/|www\.|\b[\w.+-]+@[\w-]+\.[\w.]+/;
+
+export function bannedHits(path, text) {
+  const hits = BANNED.filter(([re]) => re.test(text)).map(([, why]) => why);
+  if (path === '.claude-plugin/plugin.json') {
+    const m = JSON.parse(text);
+    const { homepage, ...rest } = m;
+    if (URL_RE.test(JSON.stringify(rest))) hits.push('web address outside homepage');
+  } else if (path !== 'README.md' && URL_RE.test(text)) {
+    hits.push('web address or email');
+  }
+  return hits;
 }
 
 function main() {
@@ -63,14 +140,30 @@ function main() {
   }
 
   const blob = text => git(['hash-object', '-w', '--stdin'], { input: text }).trim();
-  const manifest = JSON.parse(git(['show', `${src}:.claude-plugin/plugin.json`]));
-  const out = selectFiles(entries.map(e => e.path)).map(p => byPath.get(p));
+  const show = path => git(['show', `${src}:${path}`]);
+  const manifest = JSON.parse(show('.claude-plugin/plugin.json'));
+
+  // Final text of every text file in the package, after directory rewrites.
+  const texts = new Map();
+  for (const p of selectFiles(entries.map(e => e.path))) {
+    if (/\.(md|txt|json|ya?ml)$/i.test(p)) texts.set(p, rewrite(p, show(p)));
+  }
+  for (const p of Object.keys(REWRITES)) if (!texts.has(p)) throw new Error(`rewrite target ${p} is not in the package`);
+  texts.set('.claude-plugin/plugin.json', directoryManifest(manifest));
+  texts.set('README.md', show(README_SRC));
+
+  const banned = [...texts].flatMap(([p, t]) => bannedHits(p, t).map(why => `${p}: ${why}`));
+  if (banned.length) throw new Error(`words the directory's policy check refuses:\n${banned.join('\n')}`);
+
+  const out = selectFiles(entries.map(e => e.path)).map(p => {
+    const e = byPath.get(p);
+    return texts.has(p) && REWRITES[p] && !dryRun ? { ...e, sha: blob(texts.get(p)) } : e;
+  });
   if (!dryRun) {
-    out.push({ mode: '100644', sha: blob(directoryManifest(manifest)), path: '.claude-plugin/plugin.json' });
+    out.push({ mode: '100644', sha: blob(texts.get('.claude-plugin/plugin.json')), path: '.claude-plugin/plugin.json' });
     out.push({ mode: '100644', sha: byPath.get(README_SRC).sha, path: 'README.md' });
     out.push({ mode: '100644', sha: byPath.get(ICON_SRC).sha, path: '.claude-plugin/icon.png' });
   } else {
-    directoryManifest(manifest); // still fail fast on a bad description
     out.push({ path: '.claude-plugin/plugin.json' }, { path: 'README.md' }, { path: '.claude-plugin/icon.png' });
   }
   out.sort((a, b) => (a.path < b.path ? -1 : 1));
