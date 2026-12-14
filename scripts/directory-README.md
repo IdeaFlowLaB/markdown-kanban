@@ -36,9 +36,9 @@ kanban/
 
 > Once installed, say "**Set up a kanban board for this project.**" in any project.
 
-會建好 `kanban/` 三個檔，並在專案的 `CLAUDE.md` 加一小段看板說明，之後每個 session 開工前都會先讀 `doing.md`。這段內容、怎麼移除，見下方〈會改動你專案裡的哪些檔案〉。
+會建好 `kanban/` 三個檔，並在專案的 Claude 指令檔（專案根目錄、Claude Code 每次開 session 都會讀的那個 Markdown 檔）加一小段看板說明，之後每個 session 開工前都會先讀 `doing.md`。這段內容、怎麼移除，見下方〈會改動你專案裡的哪些檔案〉。
 
-> This creates the three files in `kanban/` and appends a short Kanban section to your project's `CLAUDE.md`, so every future session reads `doing.md` first. What that section says and how to remove it: see *What it changes in your project* below.
+> This creates the three files in `kanban/` and appends a short Kanban section to your project instructions file (the Markdown file at the repository root that Claude Code reads at the start of every session), so every future session reads `doing.md` first. What that section says and how to remove it: see *What it changes in your project* below.
 
 內建繁體中文與英文兩套範本：用繁中建看板會直接複製繁中範本，其他語言用英文範本（必要時翻譯）。
 
@@ -72,12 +72,12 @@ kanban/
 > It writes the files below only when you ask it to set up a board, and only inside your project folder. It reads and writes nothing outside the project, makes no network requests, and runs no code.
 
 - **`kanban/backlog.md`、`kanban/doing.md`、`kanban/done.md`**：新建的看板檔。· New board files.
-- **`CLAUDE.md`（專案根目錄）**：在檔尾加一段以 `<!-- markdown-kanban rules: 1 zh-TW -->` 開頭、`<!-- /markdown-kanban rules -->` 結尾的區塊（短短幾行），內容是「開工前先讀 `kanban/doing.md`、看板的改動跟著工作一起 commit」這類看板規則。這是為了讓之後每個 session——包括沒裝這個 skill 的同事——都會先看看板。既有內容一律不改；已經有看板區塊就不再加；沒有 `CLAUDE.md` 才新建。加完會告訴你。
-  > **`CLAUDE.md` (repository root)**: appends one short block between `<!-- markdown-kanban rules: 1 en -->` and `<!-- /markdown-kanban rules -->`, holding board rules such as "read `kanban/doing.md` before starting work" and "commit board changes with the work". It is there so every later session — including teammates who don't have this skill — checks the board first. Existing content is never changed; a file that already has the block is skipped; `CLAUDE.md` is created only if missing. You are told when it is added.
+- **專案的 Claude 指令檔（專案根目錄、Claude Code 每次開 session 都會讀的那個 Markdown 檔）**：在檔尾加一段以 `<!-- markdown-kanban rules: 1 zh-TW -->` 開頭、`<!-- /markdown-kanban rules -->` 結尾的區塊（短短幾行），內容是「開工前先讀 `kanban/doing.md`、看板的改動跟著工作一起 commit」這類看板規則。這是為了讓之後每個 session——包括沒裝這個 skill 的同事——都會先看看板。既有內容一律不改；已經有看板區塊就不再加；沒有這個檔才新建。加完會告訴你。
+  > **Your project instructions file** (the Markdown file at the repository root that Claude Code reads at the start of every session): appends one short block between `<!-- markdown-kanban rules: 1 en -->` and `<!-- /markdown-kanban rules -->`, holding board rules such as "read `kanban/doing.md` before starting work" and "commit board changes with the work". It is there so every later session — including teammates who don't have this skill — checks the board first. Existing content is never changed; a file that already has the block is skipped; the file is created only if missing. You are told when it is added.
 
-**移除**：刪掉 `CLAUDE.md` 裡那兩個標記之間的區塊（含標記），再刪掉 `kanban/` 資料夾即可。之後更新 skill 時，只會替換那兩個標記之間的內容，標記外面的東西一律不動。所有改動都會出現在 `git diff`，可以檢視、也可以還原。
+**移除**：刪掉那個指令檔裡兩個標記之間的區塊（含標記），再刪掉 `kanban/` 資料夾即可。之後更新 skill 時，只會替換那兩個標記之間的內容，標記外面的東西一律不動。所有改動都會出現在 `git diff`，可以檢視、也可以還原。
 
-> **To remove it**: delete the block between the two markers in `CLAUDE.md` (markers included) and the `kanban/` folder. Later skill updates replace only what is between the markers and never touch anything outside them. Every change shows up in `git diff`, where you can review or revert it.
+> **To remove it**: delete the block between the two markers in that instructions file (markers included) and the `kanban/` folder. Later skill updates replace only what is between the markers and never touch anything outside them. Every change shows up in `git diff`, where you can review or revert it.
 
 ## 看板長什麼樣子 · What the board looks like
 

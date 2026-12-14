@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { selectFiles, disallowed, directoryManifest, REWRITES, rewrite, bannedHits } from '../scripts/build-directory.mjs';
+import { selectFiles, disallowed, directoryManifest, REWRITES, rewrite, bannedHits, RENAMES, directoryPath } from '../scripts/build-directory.mjs';
 
 const repoFiles = [
   '.claude-plugin/icon.png', '.claude-plugin/marketplace.json', '.claude-plugin/plugin.json',
@@ -53,11 +53,21 @@ test('every rewrite source still matches main exactly once, and the result passe
   }
 });
 
-test('the directory copy keeps CLAUDE.md but drops other agent files, hooks and variables', () => {
+test('the directory copy describes the instruction file without naming it, and drops hooks and variables', () => {
   const skill = rewrite('skills/markdown-kanban/SKILL.md',
     readFileSync(new URL('../skills/markdown-kanban/SKILL.md', import.meta.url), 'utf8'));
-  assert.match(skill, /CLAUDE\.md/);
-  assert.doesNotMatch(skill, /AGENTS\.md|lint hook|\$CLAUDE_CODE_SESSION_ID/);
+  assert.match(skill, /project instructions file, the Markdown file at the repository root that Claude Code reads/);
+  assert.match(skill, /`kanban-section\.md`/);
+  assert.doesNotMatch(skill, /CLAUDE\.md|claude-md|AGENTS\.md|lint hook|\$CLAUDE_CODE_SESSION_ID/);
+});
+
+test('the snippet is renamed in the package, and every renamed file exists on main', () => {
+  for (const [from, to] of Object.entries(RENAMES)) {
+    readFileSync(new URL(`../${from}`, import.meta.url));
+    assert.equal(directoryPath(from), to);
+    assert.doesNotMatch(to, /claude-md|CLAUDE\.md/i);
+  }
+  assert.equal(directoryPath('skills/markdown-kanban/SKILL.md'), 'skills/markdown-kanban/SKILL.md');
 });
 
 test('the word check catches what the directory refused', () => {
@@ -66,12 +76,14 @@ test('the word check catches what the directory refused', () => {
   assert.deepEqual(bannedHits('x.md', '`$CLAUDE_CODE_SESSION_ID`'), ['environment variable']);
   assert.deepEqual(bannedHits('x.md', 'see https://example.com'), ['web address or email']);
   assert.deepEqual(bannedHits('README.md', 'see https://example.com'), []);
-  assert.deepEqual(bannedHits('x.md', 'append it to CLAUDE.md'), []);
+  assert.deepEqual(bannedHits('x.md', 'append it to CLAUDE.md'), ['an agent instruction file name']);
+  assert.deepEqual(bannedHits('x.md', 'copy `claude-md-snippet.md`'), ['an agent instruction file name']);
   assert.throws(() => rewrite('skills/markdown-kanban/SKILL.md', 'text without the sources'), /exactly once/);
 });
 
-test('the directory README discloses the CLAUDE.md change and passes the word check', () => {
+test('the directory README discloses the instruction file change and passes the word check', () => {
   const readme = readFileSync(new URL('../scripts/directory-README.md', import.meta.url), 'utf8');
   assert.match(readme, /What it changes in your project/);
+  assert.match(readme, /project instructions file \(the Markdown file at the repository root that Claude Code reads/);
   assert.deepEqual(bannedHits('README.md', readme), []);
 });

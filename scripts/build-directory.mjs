@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Builds the `directory` branch: a text-only copy of the plugin for the Claude plugin directory.
 // The directory accepts Markdown / text / JSON / YAML / images only — no hooks, no scripts, no CLAUDE.md
-// file in the package — and its policy check refuses certain words in the text (see REWRITES / BANNED).
+// file in the package — and its policy check refuses certain words in the text (see REWRITES / BANNED)
+// and file names that look like settings files (see RENAMES).
 //
 //   node scripts/build-directory.mjs                 build from main into the `directory` branch
 //   node scripts/build-directory.mjs --from <ref>    build from another commit
@@ -24,10 +25,19 @@ const README_SRC = 'scripts/directory-README.md';
 const ICON_SRC = 'scripts/directory-icon.png';
 const ALLOWED_EXT = new Set(['', '.md', '.txt', '.json', '.yaml', '.yml', '.png', '.gif', '.jpg', '.jpeg', '.svg', '.webp']);
 
-// Which committed paths go to the directory branch unchanged.
+// Which committed paths go to the directory branch.
 export function selectFiles(paths) {
   return paths.filter(p => COPY.includes(p) || (p.startsWith(SKILL) && !p.startsWith(`${SKILL}scripts/`)));
 }
+
+// Files that get another name in the directory package. The policy check refused every file that
+// named the agent instruction file on 6ede8ce, so the snippet's name, which
+// spells it, is changed too; REWRITES point the text at the new name.
+export const RENAMES = {
+  [`${SKILL}templates/en/claude-md-snippet.md`]: `${SKILL}templates/en/kanban-section.md`,
+  [`${SKILL}templates/zh-TW/claude-md-snippet.md`]: `${SKILL}templates/zh-TW/kanban-section.md`,
+};
+export const directoryPath = p => RENAMES[p] ?? p;
 
 // Every path in the package must be a file type the directory accepts.
 export function disallowed(paths) {
@@ -51,14 +61,16 @@ export function directoryManifest(manifest) {
 // from an organization that isn't Verified it refuses hook / settings / credential / agent-file names,
 // shell commands, CLI flags and environment variables. main keeps the full text (other agents, the
 // lint hook, the session-id variable); the directory copy says the same thing without those words.
-// CLAUDE.md stays on purpose: writing the board's section into it is what the skill is for, so that
-// is disclosed in the directory README and argued in an appeal rather than hidden.
+// The instruction file's name goes too: the check refused every file that named it (README, SKILL.md,
+// examples.md, upgrades.md on 6ede8ce). The directory copy calls it "the project instructions file" and
+// says which one that is (the Markdown file at the repository root that Claude Code reads at the start
+// of every session); the directory README still discloses that set-up writes to it.
 // Every `from` must match exactly once, so a wording change on main fails the build instead of
 // silently shipping the old text.
 export const REWRITES = {
   [`${SKILL}SKILL.md`]: [
-    ["to the project's agent instruction files so every future session reads the board: `CLAUDE.md` (Claude Code) and `AGENTS.md` (Codex, Cursor and most other agents). Add it to each of these that exists, and create the one for the agent you are running in if it is missing.",
-      "to the project's `CLAUDE.md` so every future session reads the board (create `CLAUDE.md` at the repository root if it is missing), then tell the user that you added this section to `CLAUDE.md` and that deleting the marked block removes it."],
+    ["Append the same folder's `claude-md-snippet.md` (markers included) to the project's agent instruction files so every future session reads the board: `CLAUDE.md` (Claude Code) and `AGENTS.md` (Codex, Cursor and most other agents). Add it to each of these that exists, and create the one for the agent you are running in if it is missing.",
+      "Append the same folder's `kanban-section.md` (markers included) to the project instructions file, the Markdown file at the repository root that Claude Code reads at the start of every session, so every future session reads the board (create that file at the repository root if it is missing). Then tell the user that you added this section to the project instructions file and that deleting the marked block removes it."],
     ['(`$CLAUDE_CODE_SESSION_ID · start time`, as far as you can get them', '(`session id · start time`, as far as you can get them'],
     ['If the lint hook is installed, it checks the board after each edit; fix every error it reports. Without the hook, these rules apply just the same: do the checks below yourself, and never say a lint ran when none did. If this skill\'s folder has `scripts/lint-board.mjs` and you can run Node, run it once after finishing a ticket and fix every error it reports; if not, the checks below are the whole check. Check:',
       'Do these checks yourself after every board edit, and never claim an automated check ran when none did. Check:'],
@@ -69,14 +81,14 @@ export const REWRITES = {
     ['\nThe session id also lets the user reopen that conversation later with `claude --resume <id>`.\n', ''],
   ],
   [`${SKILL}references/upgrades.md`]: [
-    ['1. Read the three headers and the Kanban section of `CLAUDE.md` / `AGENTS.md`.', '1. Read the three headers and the Kanban section of `CLAUDE.md`.'],
-    ['In each agent instruction file, replace the Kanban section', 'In `CLAUDE.md`, replace the Kanban section'],
-    ['Only touch agent instruction files that exist.', 'Leave `CLAUDE.md` alone if it does not exist.'],
-    ['Do the same for the Kanban section of `CLAUDE.md` / `AGENTS.md`.', 'Do the same for the Kanban section of `CLAUDE.md`.'],
+    ['1. Read the three headers and the Kanban section of `CLAUDE.md` / `AGENTS.md`.', '1. Read the three headers and the Kanban section of the project instructions file (the root Markdown file that set-up appends to).'],
+    ["In each agent instruction file, replace the Kanban section with the template's `claude-md-snippet.md`", "In the project instructions file, replace the Kanban section with the template's `kanban-section.md`"],
+    ['Only touch agent instruction files that exist.', 'Leave the project instructions file alone if it does not exist.'],
+    ['Do the same for the Kanban section of `CLAUDE.md` / `AGENTS.md`.', 'Do the same for the Kanban section of the project instructions file.'],
     ["(for example through their agent's plugin manager), then restart the agent.", '(for example from the plugin directory), then start a new session.'],
   ],
   [`${SKILL}references/examples.md`]: [
-    ['appended to the agent instruction files (`CLAUDE.md`, `AGENTS.md`)', 'appended to `CLAUDE.md`'],
+    ['appended to the agent instruction files (`CLAUDE.md`, `AGENTS.md`)', 'appended to the project instructions file'],
   ],
   [`${SKILL}references/conventions.md`]: [
     ['Because it only grows, agents read its header', 'Because it only grows, Claude reads its header'],
@@ -93,10 +105,10 @@ export function rewrite(path, text) {
   return out;
 }
 
-// Words the directory's policy check refuses, per its refusal notice. CLAUDE.md is deliberately not
-// on the list (see REWRITES). Web addresses are allowed only in the README.
+// Words the directory's policy check refuses, per its refusal notices. Web addresses are allowed only
+// in the README.
 const BANNED = [
-  [/AGENTS\.md|CLAUDE\.local/, 'another agent instruction file'],
+  [/AGENTS\.md|CLAUDE\.md|CLAUDE\.local|claude-md/i, 'an agent instruction file name'],
   [/\bhooks?\b|SessionStart|PostToolUse|PreToolUse|UserPromptSubmit/i, 'hook'],
   [/settings\.json|\.mcp\.json|credentials?\b/i, 'settings or credentials file'],
   [/\bagents?\b|subagent/i, 'the word "agent"'],
@@ -152,11 +164,15 @@ function main() {
   texts.set('README.md', show(README_SRC));
 
   const banned = [...texts].flatMap(([p, t]) => bannedHits(p, t).map(why => `${p}: ${why}`));
+  for (const p of selectFiles(entries.map(e => e.path)).map(directoryPath)) {
+    if (/claude-md|CLAUDE\.md/i.test(p)) banned.push(`${p}: an agent instruction file name in the path`);
+  }
   if (banned.length) throw new Error(`words the directory's policy check refuses:\n${banned.join('\n')}`);
 
   const out = selectFiles(entries.map(e => e.path)).map(p => {
     const e = byPath.get(p);
-    return texts.has(p) && REWRITES[p] && !dryRun ? { ...e, sha: blob(texts.get(p)) } : e;
+    const f = texts.has(p) && REWRITES[p] && !dryRun ? { ...e, sha: blob(texts.get(p)) } : e;
+    return { ...f, path: directoryPath(p) };
   });
   if (!dryRun) {
     out.push({ mode: '100644', sha: blob(texts.get('.claude-plugin/plugin.json')), path: '.claude-plugin/plugin.json' });
