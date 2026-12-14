@@ -35,12 +35,13 @@ export function disallowed(paths) {
 }
 
 // plugin.json for the directory: no component declarations that would point at hooks or servers,
-// and `homepage` as the only web address (the directory's policy check refused the other URL
-// fields — repository / documentationUrl / supportUrl — as "a web address in the plugin's text").
+// and no web address at all. The directory's policy check refused repository / documentationUrl /
+// supportUrl on cd1478c, then refused plugin.json again on 6ede8ce ("download, web address, or link")
+// when `homepage` was the only URL left. The repository link lives in the directory README instead.
 export function directoryManifest(manifest) {
   const m = { ...manifest };
   for (const k of ['hooks', 'mcpServers', 'lspServers', 'commands', 'agents',
-    'repository', 'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']) delete m[k];
+    'homepage', 'repository', 'documentationUrl', 'supportUrl', 'privacyPolicyUrl', 'termsOfServiceUrl']) delete m[k];
   m.description = m.description.replace(/,? a lint hook,/, ',');
   if (/hook/i.test(m.description)) throw new Error(`plugin.json description still mentions a hook: ${m.description}`);
   return `${JSON.stringify(m, null, 2)}\n`;
@@ -93,7 +94,7 @@ export function rewrite(path, text) {
 }
 
 // Words the directory's policy check refuses, per its refusal notice. CLAUDE.md is deliberately not
-// on the list (see REWRITES). Web addresses are allowed only in the README and plugin.json homepage.
+// on the list (see REWRITES). Web addresses are allowed only in the README.
 const BANNED = [
   [/AGENTS\.md|CLAUDE\.local/, 'another agent instruction file'],
   [/\bhooks?\b|SessionStart|PostToolUse|PreToolUse|UserPromptSubmit/i, 'hook'],
@@ -110,9 +111,7 @@ const URL_RE = /https?:\/\/|www\.|\b[\w.+-]+@[\w-]+\.[\w.]+/;
 export function bannedHits(path, text) {
   const hits = BANNED.filter(([re]) => re.test(text)).map(([, why]) => why);
   if (path === '.claude-plugin/plugin.json') {
-    const m = JSON.parse(text);
-    const { homepage, ...rest } = m;
-    if (URL_RE.test(JSON.stringify(rest))) hits.push('web address outside homepage');
+    if (URL_RE.test(text)) hits.push('web address in plugin.json');
   } else if (path !== 'README.md' && URL_RE.test(text)) {
     hits.push('web address or email');
   }

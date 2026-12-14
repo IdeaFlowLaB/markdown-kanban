@@ -34,12 +34,15 @@ test('directory plugin.json declares no hooks and does not advertise one', () =>
   assert.equal(m.version, real.version);
 });
 
-test('directory plugin.json keeps homepage as its only web address', () => {
+test('directory plugin.json has no web address at all', () => {
   const real = JSON.parse(readFileSync(new URL('../.claude-plugin/plugin.json', import.meta.url), 'utf8'));
-  const m = JSON.parse(directoryManifest(real));
-  for (const k of ['repository', 'documentationUrl', 'supportUrl']) assert.equal(m[k], undefined, k);
-  assert.equal(m.homepage, real.homepage);
-  assert.deepEqual(bannedHits('.claude-plugin/plugin.json', JSON.stringify(m)), []);
+  const text = directoryManifest(real);
+  const m = JSON.parse(text);
+  for (const k of ['homepage', 'repository', 'documentationUrl', 'supportUrl']) assert.equal(m[k], undefined, k);
+  assert.doesNotMatch(text, /https?:\/\//);
+  assert.deepEqual(bannedHits('.claude-plugin/plugin.json', text), []);
+  assert.deepEqual(bannedHits('.claude-plugin/plugin.json', JSON.stringify({ homepage: 'https://example.com' })),
+    ['web address in plugin.json']);
 });
 
 test('every rewrite source still matches main exactly once, and the result passes the word check', () => {
