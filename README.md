@@ -9,6 +9,7 @@
 
 [![version](https://img.shields.io/github/v/tag/IdeaFlowLaB/markdown-kanban?label=version)](https://github.com/IdeaFlowLaB/markdown-kanban/tags)
 [![license](https://img.shields.io/github/license/IdeaFlowLaB/markdown-kanban)](LICENSE)
+[![Claude plugin directory](https://img.shields.io/badge/Claude-plugin%20directory-d97757)](https://claude.ai/customize/plugins/id/ab2088fa-0d8b-4aba-96f7-b28e70bc4727%40anthropic-plugin-directory)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)
 ![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Cursor%20%C2%B7%20Codex-555)
 
@@ -41,6 +42,14 @@ kanban/
 > The board is three files in your repo, committed together with the work they describe. This skill adds the hygiene rules that keep it honest: left alone, agents (and people) drift — tickets get struck through instead of moved, "✅ moved to done.md" notes pile up, started tickets stay in the backlog, and the next session copies the mess as if it were the convention.
 
 ## 安裝 · Install
+
+**Claude 外掛目錄**（要先登入 Claude，登入後一鍵加入）：[markdown-kanban · Claude 外掛目錄](https://claude.ai/customize/plugins/id/ab2088fa-0d8b-4aba-96f7-b28e70bc4727%40anthropic-plugin-directory)
+
+> **Claude plugin directory** (sign in to Claude first, then add it in one click): [markdown-kanban in the Claude plugin directory](https://claude.ai/customize/plugins/id/ab2088fa-0d8b-4aba-96f7-b28e70bc4727%40anthropic-plugin-directory)
+
+目錄版只有 skill 本身，不含自動檢查看板的 lint hook；下面用 marketplace 安裝的是完整版。**兩者擇一安裝，不要同時裝**，否則同一個 skill 會載入兩次。
+
+> The directory version is the skill alone, without the lint hook that checks the board automatically; the marketplace install below is the full version. **Install one or the other, never both**, or the same skill is loaded twice.
 
 **Claude Code**（plugin marketplace）
 
